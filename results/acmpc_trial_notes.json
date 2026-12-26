@@ -1,0 +1,9 @@
+{
+  "retry_note": "原方法 `trials_original_04`、MPCC `trials_mpcc_09`、DRL-SAC `trials_drl_08` 首跑为 PX4 上电 EKF 姿态未收敛（非控制器失败），首跑归档 `results/diagnostics/` 后加预检守卫重跑成功。AC-MPC 批次：`trials_acmpc_02` 与 `trials_acmpc_08` 首跑预检姿态未稳定（yaw 未落入 88–104° 带），由 `run_batch_trials.sh` 在解锁前识别为 `failed_preflight`、自动归档到 `results/diagnostics/` 并用全新实例重试成功（最终 0.0441 m 与 0.1650 m）。`trials_acmpc_04` 首跑在 **search 阶段**（AC-MPC 尚未接管、仍为解析搜索/高度保持）出现约 2.5 s 控制循环停顿（日志 t=14.96→17.46 无行；期间主机有并发分析任务负载），PX4 Offboard 超时后物理坠落（Gazebo h=-0.29 m，PX4 遥测仍显示 4.14 m），结果 `failed_search`；首跑日志归档 `results/diagnostics/trials_acmpc_04_first_attempt_search_stall*`，在主机空闲时用相同最终代码/模型重跑成功（最终 0.1095 m），计入 25 轮。该异常与 AC-MPC 控制器无关，属于搜索段实时调度/仿真异常，如实记录。 另：trial04补跑首试（18:27）又遇一次预检姿态未稳定（att=(-1.81,2.30,73.14)），该预检失败日志归档 `results/diagnostics/trials_acmpc_04_preflight_attempt_1827.log`；随后由批量脚本在18:29用全新实例运行成功（0.1095 m）。",
+  "drl_preflight_retries": [
+    "trials_acmpc_02",
+    "trials_acmpc_08"
+  ],
+  "acmpc_trial04_first_attempt": "failed_search (search-phase 2.5 s control-loop stall -> PX4 Offboard timeout -> physical descent; AC-MPC not active yet); archived; idle-host rerun success final 0.1095 m",
+  "notes": "Pilot runs acmpc_v1_test/acmpc_v2_test are development pilots and are NOT part of the 25 trials. AC-MPC total valid trials = 25/25 success after trial04 rerun."
+}

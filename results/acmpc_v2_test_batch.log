@@ -1,0 +1,11 @@
+[17:52:11] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[17:52:18] mission: controller=acmpc run=acmpc_v2_test yolo_period=1
+[17:53:24] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/acmpc_v2_test.log)
+TARGET ACQUIRED at sim t=18.41 src=yolo conf=0.94 bbox=(59.1,42.2,48.7,48.6) h=4.11 err=(2.19,1.67)
+ACMPC LOCK STABLE -> DESCENT at sim t=21.57 err_vis=(0.207,-0.045) gt_hdist=0.234 h=4.11 vff=(0.000,0.000)
+TERMINAL descent at sim t=30.56 h=2.049 err_gt=0.031 vff=(-0.009,0.252) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=39.64 h=0.033 gt_hdist=0.065 vff=(-0.009,0.252) target_x=14.945
+POWERED RIDE OK for 3.02s on moving target: mean_hdist=0.069 max_hdist=0.069 mean_h=0.001 target_x=15.704
+UNPOWERED RIDE END at sim t=44.71 hdist=0.069 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=44.71
+[17:53:24] stopping simulation ...

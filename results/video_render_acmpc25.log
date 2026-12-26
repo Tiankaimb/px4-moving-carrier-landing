@@ -1,0 +1,5 @@
+frame 0 / 392 phase on_carrier
+frame 100 / 392 phase search
+frame 200 / 392 phase descent
+frame 300 / 392 phase terminal
+VIDEO_DONE /home/dsh/px4_vehicle_mission/media/acmpc_demo.mp4 frames 450 fps 10 duration_s 45.0 size_MB 2.77

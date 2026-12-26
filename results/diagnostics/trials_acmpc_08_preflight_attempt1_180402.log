@@ -1,0 +1,6 @@
+Gazebo ready; initial vehicles: {'x500_mono_cam_down_0': (0.0, 0.0, 0.426), 'carrier_a': (0.0, 0.0, 0.0), 'target_b': (5.0, 2.2, 0.0), 'car_c': (2.0, -2.2, 0.0), 'car_d': (-3.0, 2.2, 0.0), 'car_e': (-5.0, -2.2, 0.0)}
+YOLO+KCF loaded
+AC-MPC controller initialized: model=acmpc_policy.pt stage=acmpc_ppo_mpve mpc_N=10 mpc_dt=0.04 iters=40 best_iter=10
+MAVSDK connected; armable= True
+preflight attitude stabilised ok=False att=(-2.41,0.70,75.17)
+PREFLIGHT_FAILED: attitude not stabilised; abort before arming

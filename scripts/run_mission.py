@@ -41,7 +41,7 @@ MODEL = str(PROJ / "models" / "traffic_yolo11n.pt")
 @dataclass
 class MissionConfig:
     name: str = "default"
-    controller: str = "original"      # 'original' (PI-D + velocity feedforward), 'mpcc' or 'drl'
+    controller: str = "original"      # 'original', 'mpcc', 'drl' (SAC) or 'acmpc' (Actor-Critic MPC)
     v_car: float = 0.25              # all cars drive east at this speed (m/s)
     search_speed: float = 1.10       # offboard east search speed (m/s)
     hover_h: float = 4.10            # height above carrier roof contact point (m)
@@ -83,6 +83,8 @@ class MissionConfig:
     # DRL (demo-seeded SAC vision-to-control) parameters
     drl_model: str = "models/drl_sac_actor.pt"
     drl_floor_h: float = 1.80          # aim through the 2.06 m terminal hand-off trigger
+    acmpc_model: str = "models/acmpc_policy.pt"
+    acmpc_iters: int = 40
 
 
 COLUMNS = [
@@ -155,7 +157,7 @@ def pixel_to_world_offset(u, v, height_m, quat_wxyz):
 async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="default")
-    ap.add_argument("--controller", default="original", choices=["original", "mpcc", "drl"])
+    ap.add_argument("--controller", default="original", choices=["original", "mpcc", "drl", "acmpc"])
     ap.add_argument("--run-name", default="mission_try1")
     ap.add_argument("--save-raw", action="store_true", default=True)
     ap.add_argument("--no-raw", action="store_true")
@@ -207,6 +209,10 @@ async def main():
             g.terminal_corr_limit = float(a.split("=")[1])
         elif a.startswith("--drl-model="):
             g.drl_model = a.split("=", 1)[1]
+        elif a.startswith("--acmpc-model="):
+            g.acmpc_model = a.split("=", 1)[1]
+        elif a.startswith("--acmpc-iters="):
+            g.acmpc_iters = int(a.split("=")[1])
 
     run_name = args.run_name
     run_dir = PROJ / "results" / "runs" / run_name
@@ -229,6 +235,8 @@ async def main():
     drl_actor = None
     drl_dp = None
     drl_tracker = None
+    acmpc_pol = None
+    acmpc_mod = None
     if g.controller == "mpcc":
         mpc = MPCCController(N=g.mpcc_N, dt=g.mpcc_dt, tau_v=g.mpcc_tau, q_contour=g.mpcc_qc,
                              q_lag=g.mpcc_ql, q_control=g.mpcc_qu, q_du=g.mpcc_qdu,
@@ -247,6 +255,20 @@ async def main():
         print("DRL controller initialized: model=%s obs_dim=%d act_dim=%d action_scale=%s stage=%s" % (
             model_path.name, drl_meta.get("obs_dim", drl_dp.OBS_DIM), drl_meta.get("act_dim", drl_dp.ACT_DIM),
             drl_meta.get("action_scale"), drl_meta.get("stage")), flush=True)
+    if g.controller == "acmpc":
+        import pv.drl_policy as drl_dp_mod
+        import pv.acmpc as acmpc_mod
+        drl_dp = drl_dp_mod
+        _am = acmpc_mod
+        model_path = Path(g.acmpc_model)
+        if not model_path.is_absolute():
+            model_path = PROJ / model_path
+        acmpc_pol, _critic, _ck = _am.load_acmpc(model_path)
+        g.acmpc_iters = int(_ck.get("config", {}).get("mpc_iters_eval", g.acmpc_iters))
+        drl_tracker = drl_dp.VisualVelocityTracker()
+        print("AC-MPC controller initialized: model=%s stage=%s mpc_N=%d mpc_dt=%.2f iters=%d best_iter=%s" % (
+            model_path.name, _ck.get("config", {}).get("stage"), _am.MPC_N, _am.MPC_DT, g.acmpc_iters,
+            _ck.get("config", {}).get("best_iter")), flush=True)
 
     f = Flight()
     await f.connect()
@@ -511,7 +533,7 @@ async def main():
                                 vt_vec = vt_estimator.update(sim_now, dgy, dgx, e_n, e_e, h_true)
                                 vt_n_est, vt_e_est = float(vt_vec[0]), float(vt_vec[1])
                                 vt_valid = vt_estimator.valid
-                            if g.controller == "drl" and phase in ("track", "descent") and drl_dp is not None:
+                            if g.controller in ("drl", "acmpc") and phase in ("track", "descent") and drl_dp is not None:
                                 # Visual observation for the DRL policy: bbox geometry +
                                 # visually-derived ground offset / image-difference velocity.
                                 if drl_need_reset:
@@ -611,7 +633,7 @@ async def main():
                 if phase == "track":
                     h_des = g.hover_h
                 else:
-                    h_floor = g.drl_floor_h if g.controller == "drl" else g.terminal_h
+                    h_floor = g.drl_floor_h if g.controller in ("drl", "acmpc") else g.terminal_h
                     h_des = max(h_floor, g.hover_h - g.descend_rate * (sim_now - t_desc_start))
                 cmd_vd = max(-g.vz_limit, min(g.vz_limit, -g.kz * (h_des - h_true)))
 
@@ -628,7 +650,7 @@ async def main():
                     vff_n = vff_sum_n / vff_count
                     vff_e = vff_sum_e / vff_count
 
-                if g.controller == "drl" and drl_actor is not None and drl_dp is not None:
+                if g.controller in ("drl", "acmpc") and drl_dp is not None:
                     # DRL visual-to-control policy: observation = latest visual geometry +
                     # visual velocity estimate + flight state; action = full 3-D velocity.
                     if drl_vis is None and last_meas is not None:
@@ -648,19 +670,33 @@ async def main():
                         vt_n_est, vt_e_est = float(drl_vt_filt[0]), float(drl_vt_filt[1])
                     if drl_vis is not None:
                         age = max(0.0, sim_now - (drl_last_vis_t if drl_last_vis_t is not None else sim_now))
-                        obs = drl_dp.make_obs(drl_vis, h_true, h_des, vna, vea, vda, drl_prev_cmd, age)
-                        t_inf0 = time.perf_counter()
-                        if age > 0.80 and drl_last_cmd is not None:
-                            # long visual dropout is outside the training distribution: hold the
-                            # last safe velocity command instead of extrapolating stale pixels
-                            v_cmd = drl_last_cmd.copy()
-                        else:
-                            drl_action = drl_dp.act_deterministic_np(drl_actor, obs)
-                            v_cmd = drl_dp.action_to_velocity(drl_action)
-                            drl_prev_cmd = v_cmd.astype(np.float32)
-                            drl_last_cmd = v_cmd.copy()
-                        mpc_solve_ms = (time.perf_counter() - t_inf0) * 1000.0
-                        mpc_status = "drl"
+                        if g.controller == "drl" and drl_actor is not None:
+                            obs = drl_dp.make_obs(drl_vis, h_true, h_des, vna, vea, vda, drl_prev_cmd, age)
+                            t_inf0 = time.perf_counter()
+                            if age > 0.80 and drl_last_cmd is not None:
+                                # long visual dropout: hold the last safe velocity command
+                                v_cmd = drl_last_cmd.copy()
+                            else:
+                                drl_action = drl_dp.act_deterministic_np(drl_actor, obs)
+                                v_cmd = drl_dp.action_to_velocity(drl_action)
+                                drl_prev_cmd = v_cmd.astype(np.float32)
+                                drl_last_cmd = v_cmd.copy()
+                            mpc_solve_ms = (time.perf_counter() - t_inf0) * 1000.0
+                            mpc_status = "drl"
+                        elif g.controller == "acmpc" and acmpc_pol is not None and acmpc_mod is not None:
+                            # AC-MPC: 19-D base observation (prev_cmd zero as in training env)
+                            # + [descending flag, h_des/4.5] -> neural cost map -> diffMPC -> u0
+                            obs19 = drl_dp.make_obs(drl_vis, h_true, h_des, vna, vea, vda, np.zeros(3, dtype=np.float32), age)
+                            o21 = acmpc_mod.build_actor_obs(obs19, h_des, 1.0 if phase == "descent" else 0.0)
+                            t_inf0 = time.perf_counter()
+                            if age > 0.80 and drl_last_cmd is not None:
+                                v_cmd = drl_last_cmd.copy()
+                            else:
+                                _a, _mean, _sol = acmpc_mod.policy_action_np(acmpc_pol, o21, iters=g.acmpc_iters, deterministic=True)
+                                v_cmd = drl_dp.action_to_velocity(_a)
+                                drl_last_cmd = v_cmd.copy()
+                            mpc_solve_ms = (time.perf_counter() - t_inf0) * 1000.0
+                            mpc_status = "acmpc"
                         cmd_vn, cmd_ve, cmd_vd = float(v_cmd[0]), float(v_cmd[1]), float(v_cmd[2])
                     dt = 0.0 if last_ctrl_sim is None else max(0.0, min(0.5, sim_now - last_ctrl_sim))
                     last_ctrl_sim = sim_now
@@ -705,13 +741,14 @@ async def main():
                 if phase == "track":
                     if t_lock is not None:
                         vis_ok = meas_fresh and math.hypot(last_meas[0], last_meas[1]) < 0.22
-                        if g.controller == "drl":
+                        if g.controller in ("drl", "acmpc"):
                             # DRL descent schedule (matches pv/drl_env.py): enter once
                             # converged for >=2.8 s, or at the 4.5 s max-wait fallback.
                             if (sim_now - t_lock >= 2.8 and vis_ok) or (sim_now - t_lock >= 4.5):
                                 phase = "descent"
                                 t_desc_start = sim_now
-                                print("DRL LOCK STABLE -> DESCENT at sim t=%.2f err_vis=(%.3f,%.3f) gt_hdist=%.3f h=%.2f vff=(%.3f,%.3f)" % (
+                                print("%s LOCK STABLE -> DESCENT at sim t=%.2f err_vis=(%.3f,%.3f) gt_hdist=%.3f h=%.2f vff=(%.3f,%.3f)" % (
+                                    g.controller.upper(),
                                     sim_now - t_start, last_meas[0], last_meas[1], gt_hdist, h_true, vff_n, vff_e), flush=True)
                             elif sim_now - t_lock > g.max_track_wait:
                                 abort_reason = "track timeout: visual error did not converge"
@@ -872,10 +909,10 @@ async def main():
                 "fine_n_est": fnum(fine_n_est), "fine_e_est": fnum(fine_e_est),
                 "fine_active": fine_active, "blind_active": blind_active,
                 "controller": g.controller,
-                "vt_n_est": fnum(vt_n_est) if (mpc is not None or g.controller == "drl") else "",
-                "vt_e_est": fnum(vt_e_est) if (mpc is not None or g.controller == "drl") else "",
-                "mpc_solve_ms": fnum(mpc_solve_ms, 3) if (mpc is not None or g.controller == "drl") else "",
-                "mpc_status": mpc_status if (mpc is not None or g.controller == "drl") else "",
+                "vt_n_est": fnum(vt_n_est) if (mpc is not None or g.controller in ("drl", "acmpc")) else "",
+                "vt_e_est": fnum(vt_e_est) if (mpc is not None or g.controller in ("drl", "acmpc")) else "",
+                "mpc_solve_ms": fnum(mpc_solve_ms, 3) if (mpc is not None or g.controller in ("drl", "acmpc")) else "",
+                "mpc_status": mpc_status if (mpc is not None or g.controller in ("drl", "acmpc")) else "",
                 "measurement_age": fnum(meas_age, 4), "control_time": fnum(control_time, 5), "wall_time": fnum(control_time - t_start, 3),
             })
             if new_frame and out is not None:

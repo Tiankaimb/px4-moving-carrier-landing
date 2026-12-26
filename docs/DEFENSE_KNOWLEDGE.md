@@ -7,6 +7,8 @@
 
 ---
 
+> **最新更新（论文2 AC-MPC / DRL v2）**：四方法（原方法 / MPCC / DRL-SAC / **AC-MPC**）各25轮共100轮已完成；AC-MPC：25/25成功、最终落点均值7.71 cm/中位7.56 cm/P95 15.91 cm、下降RMSE 0.119 m、接近3.36 s、倾角8.24°、单步求解6.44 ms。相对上一版DRL-SAC：下降RMSE 0.383→0.119 m、终端最大0.246→0.164 m、接近10.49→3.36 s（均显著改善）；最终落点差异不显著（p=0.846）。**本文第1–15节是75轮三方法阶段的完整知识底座（历史内容仍有效）；涉及四方法/AC-MPC的最新结论、对比与Q&A以第16节增补、[TRIALS_100.md](TRIALS_100.md)、[ACMPC_PRACTICE.md](ACMPC_PRACTICE.md) 与 README 为准。**
+
 ## 1. 一页速览（必须背下来的 10 个事实）
 
 1. **任务**：无人机先停在**行驶中的载车 A** 车顶，随车共速后从 A 顶起飞；在 5 辆同向行驶的车中识别**目标车 B**（红 H 圆板），在 B 以 0.25 m/s 继续行驶时完成视觉跟踪、下降、触地，并先带动力随车 3 s、再停桨随车 2 s 仍不坠落。
@@ -282,7 +284,7 @@ r = 0.30 − 0.80·min(1.5, ||e||) − 0.60·min(1.0, |h−h_des|/0.5)
 ### 10.3 深化分析（答辩“讲深度”的部分）
 
 1. **最终落点：中位几乎一致，均值/尾部差异在 n=25 下不显著**。三方法最终落点中位 **6.20 / 6.24 / 6.26 cm**（原/MPCC/DRL）；均值 **6.72 / 9.18 / 8.16 cm**；P95 **12.85 / 25.46 / 19.81 cm**；最大 **16.16 / 30.49 / 21.53 cm**。两两 Mann–Whitney p=0.846（原 vs MPCC）、0.655（原 vs DRL）、0.771（MPCC vs DRL），Cliff δ 仅 −0.03/−0.08/−0.05，bootstrap 均值差95% CI均跨0。**结论：不能宣称原方法最终落点显著优于另两方法**；描述上原方法均值/尾部最小，但差异主要来自 MPCC/DRL 少数大偏差轮次，样本不足以判定显著。三个中位都约6.2 cm，说明共享终端把落点收敛到同一水平。
-2. **下降段跟踪：差异巨大且高度显著（p<0.0001，δ≈−1.0）**。下降 RMSE：原 **0.1355 m** < MPCC **0.2722 m** < DRL **0.3825 m**；下降段侧向位置 std：原0.120、MPCC0.267、DRL0.243 m；终端入口 h≈2.06 m 水平误差：原0.055、DRL0.200、MPCC0.252 m。原方法 PI-D 的显式速度阻尼 `−kd·v_actual`+积分最平稳；MPCC 接近最快（3.85 s vs 原6.28 s）但高RTF横向欠阻尼；DRL 最保守/迟缓：倾角最低 **7.32°**（原9.95、MPCC9.25），指令抖动 **0.0765**（原0.0488、MPCC0.1076 m/s/步）与实测加速度0.830（原0.594、MPCC1.204 m/s²）均介于两者，但下降跟踪误差最大；DRL 有6/25轮在track/descent段从未达到<0.25 m（接近时间仅19轮可统计，均值10.49 s），靠最大等待4.5 s进入下降并由终端兜底。
+2. **下降段跟踪：三方法阶段差异巨大且高度显著（p<0.0001，δ≈−1.0）**。三方法下降 RMSE：原 **0.1355 m** < MPCC **0.2722 m** < DRL **0.3825 m**（加入AC-MPC后：AC **0.1193 m** 最低、原0.1355、MPCC0.2722、DRL0.3825；AC vs原 p=.162不显著、vs MPCC/DRL p<.0001；详见16节）；下降段侧向位置 std：原0.120、MPCC0.267、DRL0.243 m；终端入口 h≈2.06 m 水平误差：原0.055、DRL0.200、MPCC0.252 m。原方法 PI-D 的显式速度阻尼 `−kd·v_actual`+积分最平稳；MPCC 接近最快（3.85 s vs 原6.28 s）但高RTF横向欠阻尼；DRL 最保守/迟缓：倾角最低 **7.32°**（原9.95、MPCC9.25），指令抖动 **0.0765**（原0.0488、MPCC0.1076 m/s/步）与实测加速度0.830（原0.594、MPCC1.204 m/s²）均介于两者，但下降跟踪误差最大；DRL 有6/25轮在track/descent段从未达到<0.25 m（接近时间仅19轮可统计，均值10.49 s），靠最大等待4.5 s进入下降并由终端兜底。
 3. **误差预算：粗-精终端把入口误差压到约2 cm，最终差异来自盲降残余**。终端入口误差 原0.055 / DRL0.200 / MPCC0.252 m → 盲降入口（h≈0.80 m）三者都降到 **0.020/0.022/0.022 m**（粗-精引导逐轮误差缩减均值约 **54.0%/82.2%/83.6%**；因个别轮入口误差很小而比例发散，按组均值比约降63%/89%/92%）；之后盲降+触地+随车残余漂移：原0.047、DRL0.060、MPCC0.071 m（随车阶段本身仅漂移0.002–0.007 m）。触地误差：原0.065、DRL0.075、MPCC0.086 m。**因此最终落点差异主要来自盲降段 PX4 世界系/速度偏差的残余；共享终端既保证成功率，也压缩了控制器间最终落点差异**。
 4. **控制成本/实时性**：单步计算 MPCC QP **6.21 ms**、DRL 推理 **1.10 ms（P95 1.28 ms）**，原方法可忽略；感知 wall 约 **107–108 ms** 是三方法共同瓶颈。DRL 推理快但训练成本约5.3 min（CPU 4线程）；MPCC 需建模/调权重且高RTF延迟敏感；原方法最轻量、最稳、下降误差最小。
 5. **DRL 的 sim-to-real gap 与定位**：轻量仿真100%严格成功、交接误差 **0.0239 m**；真实 PX4 终端入口 **0.200 m**、下降 RMSE **0.3825 m**，但最终落点均值 **8.16 cm**/中位 **6.26 cm**（25/25成功）。说明：① 特征级 SAC 策略本身在真实闭环的下降跟踪明显弱于仿真与解析控制器；② 共享终端粗-精+盲降兜底把落点拉回厘米级；③ 不能因成功率高/落点好就宣称 DRL 控制更优；其价值是验证视觉→三维速度 actor-critic 可零样本部署，并定位 sim2real/保守跟踪为后续改进重点（延迟建模、滤波观测与训练匹配、raw-image/AC-MPC、更多示范）。
@@ -367,7 +369,7 @@ r = 0.30 − 0.80·min(1.5, ||e||) − 0.60·min(1.0, |h−h_des|/0.5)
 40. **统计结果怎么解读？** 先看效应量与CI；再看MW/Welch；小样本/非正态不硬套t检验；不把“显著”当“重要”；多重比较未校正；三方法同终端导致部分差异被压缩；外推需谨慎。
 
 ### G. 工程与复现
-41. **代码如何组织/运行？** `pv/`（gz_io,flight,yolo_kcf,mpcc,drl_policy,drl_env）；`scripts/`（world、run_mission、run_single_trial、run_batch_trials、train_drl_sac、analyze_trials、aggregate_all_trials、analyze_deep、make_trials_all_figure、make_all_trial_report、make_mission_video）；`models/`、`results/`、`docs/`、`media/`；README 复现步骤；单元测试12项CPU-only（6项原+6项DRL）（`python3 -m unittest discover -s tests -v`）。
+41. **代码如何组织/运行？** `pv/`（gz_io,flight,yolo_kcf,mpcc,drl_policy,drl_env）；`scripts/`（world、run_mission、run_single_trial、run_batch_trials、train_drl_sac、analyze_trials、aggregate_all_trials、analyze_deep、make_trials_all_figure、make_all_trial_report、make_mission_video）；`models/`、`results/`、`docs/`、`media/`；README 复现步骤；单元测试17项CPU-only（6项原+6项DRL+5项AC-MPC）（`python3 -m unittest discover -s tests -v`）。
 42. **怎么保证可复现？** 每轮config.json保存全部参数；日志含80+列原始/派生量；rawframes按轮保存（未入库）；Git提交历史；一键脚本；种子固定；环境版本记录；所有图表可由脚本重生成。
 43. **有哪些工程坑值得分享？** 软渲染RTF优化（去阴影8线程vblank0）；WSL与Gazebo/px4进程清理；MAVSDK/protobuf版本；PX4位姿与Gazebo世界系差异；时间戳用仿真时间非墙钟；KCF滞后；预检冷启动；批量脚本每轮全新SITL与超时；Git大文件/rawframes忽略；视频帧率/中文渲染；训练/推理线程。
 44. **真实飞行还要做什么？** 机载计算（Jetson/Orin或轻量YOLO/TensorRT）；VIO/光流+测距/ToF替代Gazebo位姿；相机标定/同步；风扰/地效/下洗模型与实飞测试；安全员/遥控接管/地理围栏/失效保护；多目标/遮挡/光照鲁棒性；ETTR?；DRL安全盾与 sim2real 校准。
@@ -404,7 +406,7 @@ r = 0.30 − 0.80·min(1.5, ||e||) − 0.60·min(1.0, |h−h_des|/0.5)
 
 ### 13.3 数字速查（详见 TRIALS_75）
 - 原方法最终落点：0.067 ± 0.039 m（中位 0.062，0.010–0.162）；MPCC：0.092 ± 0.085 m（中位 0.062，0.004–0.305）；DRL：0.082 ± 0.056 m（中位 0.063，0.021–0.215）。
-- 原方法下降RMSE 0.135 m；MPCC 0.272 m；DRL 0.383 m。
+- 原方法下降RMSE 0.135 m；MPCC 0.272 m；DRL 0.383 m；**AC-MPC 0.119 m（四方法最低，vs原p=.162 ns、vs MPCC/DRL p<.0001）**；接近时间 AC-MPC 3.36 s（四方法最快）；最终落点四方法MW均不显著；详见第16节。
 - 原方法接近时间 6.28 s；MPCC 3.85 s；DRL 10.49 s。
 - 25轮/方法均25/25成功；预检首跑异常2轮已归档重跑（original04/mpcc09；DRL见报告）。
 - 方案A公开参照：静止4.3cm；圆周0.5m/s 11.6–17.6cm；0.8m/s 30.4cm。
@@ -439,3 +441,45 @@ r = 0.30 − 0.80·min(1.5, ||e||) − 0.60·min(1.0, |h−h_des|/0.5)
 6. 本项目仓库：https://github.com/Tiankaimb/px4-moving-carrier-landing （MIT）。
 7. 工作区调研：`px4_vision/docs/控制方法调研与前沿备选方案.md`；`px4_vision/docs/论文1_强化学习加模糊控制_精读分析.md`。
 8. 数据/图表：`results/trials_all_summary.json`、`results/trials_all_metrics.csv`、`results/analysis/`、`results/drl_training/`、`models/drl_meta.json`、`docs/TRIALS_75.md`、`docs/DRL_PRACTICE.md`。
+
+
+---
+
+## 16. 论文2 AC-MPC 改进（最新增补：DRL v2）
+
+> 对应仓库文件：`pv/acmpc.py`、`scripts/train_acmpc.py`、`docs/ACMPC_PRACTICE.md`、`docs/TRIALS_100.md`；模型 `models/acmpc_policy.pt`（SAC→PPO更新后best_iter=10）、`models/acmpc_nominal.pt`；真实25轮 `trials_acmpc_01..25`。
+
+### 16.1 为什么上一版 DRL 需要改
+- 上一版 `DRL-SAC`（纯MLP策略）真实25轮虽25/25成功、最终落点中位6.26 cm，但下降 RMSE **0.383 m**（原方法0.135、MPCC0.272），接近<0.25 m用时10.49 s（仅19/25轮在下降段达到），**策略保守/迟缓、下降跟踪弱**，靠共享终端粗-精+盲降兜底；纯MLP没有显式模型/约束，sim2real与可解释性弱。
+
+### 16.2 论文2要求→本仓库 AC-MPC 实现
+- **神经代价图**（`CostMap`）：21维观测（原19维视觉几何+遥测 + descending flag + h_des/4.5）→ 2×192 MLP → 192维输出 = 每步对角 Q_k(6)+R_k(3)+p_k(6)+r_k(3)（N=10）+ 终端 P(6)+p_N(6)。二次权重 sigmoid 正下界（Q/R∈[0.05,20]，P∈[0.1,60]）；线性项 p/r 用 tanh 有界（±1.5/±1，论文用 sigmoid 同界，本任务适配）。
+- **可微 MPC 最后一层**（`DiffMPC`）：状态 x=[e_n,e_e,h,v_n,v_e,v_d]；输入 u=[v_n,v_e,v_d] 速度；动力学为一阶速度环视觉伺服模型（τ=0.16 s，Δt=0.04 s，N=10）：`v'=a v+(1−a)u`、`e'=e+Δt(v_t−v')`、`h'=h−Δt v_d'`；输入盒约束 `|u_n|,|u_e|≤0.95, |u_d|≤0.45 m/s`。代价在误差坐标 `z=x−x_ref`、`w=u−u_ref`：`J=Σ zᵀdiag(Q_k)z+p_kᵀz+wᵀdiag(R_k)w+r_kᵀw + z_Nᵀdiag(P)z_N+p_Nᵀz_N`。展开成30维box-QP：`J=½UᵀHU+fᵀU`，H/f由权重可微einsum构造；用**展开FISTA投影梯度**（25步训练/40步部署，步长1/λmax(H) detached）求解，取首步 `u0`；梯度经FISTA/H/f反传到代价图。
+- **PPO actor-critic**：`a_mean=clip(u0/[1,1,0.5],±1)`；训练 `a~N(a_mean,σ²)`（σ可学习，初值0.15），PPO clip=0.2、GAE(γ=.99,λ=.95)、4 epochs×minibatch256、lr_actor=3e-4、lr_critic=5e-4、ent_coef=.001、vf_coef=.5；部署 deterministic 直接输出MPC首步。ValueCritic：10维物理状态（e,h,v,vt_ref,h_des,desc）→256×2→1。
+- **MPVE**（Model-Predictive Value Expansion）：用 MPC 预测的 H=4 步状态/动作，按 env 同形式稠密+终端奖励构造预测奖励 `r̂_k`、`done_k`，TD-k递推 `T[k]=r̂_k+γ(1−done_k)T[k+1]`、`T[H]=V(s_H)`；value loss = TD MSE + **0.5·mean_{t=0..H−1}(V(ŝ_t)−T[t])²**（论文 Eq.8/9；预测奖励不含视觉丢失项）。
+- **训练奖励适配**：环境原分级终端奖励在<0.12 m都发+16，对进一步降误差无梯度；训练时额外加 `−60·final_err`（仅到终端；评测/成功判据不变），在MPVE预测奖励中同样计入；这是PPO能把交接误差从0.066降到0.033的关键。
+- **初始化**：最后一层bias设标称tracking-MPC权重 Q=[2.5,2.5,1.2,.15,.15,.25]、R=[.8,.8,.8]、P=[12,12,6,.5,.5,.6]，权重小随机→初始≈标称MPC；PPO学残差代价；best按 `20·strict−60·err+0.1·return` 选验证集最优。
+
+### 16.3 训练消融（40个留出种子，40步MPC求解；仿真不是真实PX4）
+- 标称 tracking-MPC 代价（未训练）：成功100%、严格100%、交接误差均值 **0.0659 m**、max0.100 m、平均回报 **−6.97**。
+- **AC-MPC（PPO+MPVE，best iter10）**：成功100%、严格100%、交接误差均值 **0.0329 m**（−50.1%）、max0.062 m、平均回报 **−0.74**。
+- 学习轨迹（30验证种子）：iter0 err .0632/ret −12.72 → iter5 .0469/−12.69 → iter6 .0409/−12.04 → iter9 .0358/−9.14 → iter10 .0365/−5.98（best）→ iter11 .0421/−6.88 → iter12 .0551/−5.48；critic loss 22.1→约1.5–1.9，MPVE loss 2.40→约1.08–1.27。说明PPO+MPVE确实在优化神经代价图，同时提升精度与回报；末期有波动，按验证集选best_iter10。
+- 训练预算：24 576 env steps、约 **10.2 min CPU 4线程**；每步求解训练25/部署40次FISTA迭代，约 6.44 ms（真实25轮均值）；比上一版MLP推理1.10ms高，但仍远小于感知~100ms。
+
+### 16.4 真实 PX4 25轮结果（DRL v2）
+- 成功：**25/25（100.0%）**；最终落点 **0.077 ± 0.051 m（中位 0.076；范围 0.018–0.234；P95 0.159）**；下降RMSE **0.119 ± 0.023 m（中位 0.122；范围 0.080–0.169；P95 0.155）**；终端最大 **0.164 ± 0.053 m（中位 0.172；范围 0.055–0.267；P95 0.235）**；接近<0.25m **3.36 ± 0.09 s（中位 3.35，范围 3.16–3.60）**；最大倾角 **8.24 ± 2.20°（中位 8.95，范围 0.98–9.20）**；指令抖动 **0.0651 ± 0.0058 m/s**；单步求解 **6.44 ± 0.66 ms（中位 6.33，范围 5.20–8.07）**。
+- 相对上一版 DRL-SAC：最终落点均值 8.16→7.71 cm、下降 RMSE 0.383→0.119 m、终端最大 0.246→0.164 m、接近时间 10.49→3.36 s、单步求解 1.10→6.44 ms。
+- 相对原方法/MPCC：最终落点 原 6.72 / MPCC 9.18 / AC-MPC 7.71 cm；下降 RMSE 原 0.135 / MPCC 0.272 / AC-MPC 0.119 m；接近 原 6.28 / MPCC 3.85 / AC-MPC 3.36 s。
+- 完整四方法逐轮表/误差预算/统计见 [TRIALS_100.md](TRIALS_100.md)、`results/analysis_100/`、`results/trials_100_comparison.png`；详细实现见 [ACMPC_PRACTICE.md](ACMPC_PRACTICE.md)。
+
+### 16.5 AC-MPC 高频问答（答辩用）
+1. **“论文2到底要求什么？你怎么改的？”** → 论文2把**可微MPC作为actor最后一层**，用RL学MPC的**每步对角二次代价Q_k/线性p_k**；我们用神经代价图→10步可微视觉伺服MPC（输入盒约束、展开FISTA）→首步速度；PPO actor-critic + **MPVE**用MPC预测H=4步状态/奖励训练critic；训练奖励加终端误差惩罚让精度有梯度；真实PX4 25轮验证。核心是“模型先验×学习代价”，不是只换个网络或调参。
+2. **为什么不直接用MPCC/为什么RL还需要MPC？** → 纯MPCC权重手工、固定，高RTF延迟下振荡；纯MLP DRL下降跟踪弱；AC-MPC保留MPC在线预测/约束，又让RL把代价权重调到任务目标上。仿真中PPO在标称MPC代价上把交接误差从0.0659→0.0329m、回报−6.97→−0.74，说明二者互补（论文2核心论点）。
+3. **可微MPC怎么可微？** → 状态/输入线性模型→误差坐标二次代价展开成 H,f；FISTA每步 `U←clip(Y−step(HY+f),l,u)` 都是可微运算；H/f由Q,R,P,p,r经einsum构造；反向传播穿过迭代/展开式到代价图权重；输入约束投影。未来可换隐式微分/精确QP层降低梯度方差。
+4. **MPVE是什么/为什么有用？** → 用MPC预测的H步状态和动作计算预测奖励，按TD-k trick构造H步价值目标，与TD(λ)价值损失一起训练critic；使critic学到模型预测的一致性、改善长时程价值估计；本实现H=4、权重0.5，MPVE loss随训练2.4→约1.1。
+5. **为什么加−60·final_err？** → 原分级终端奖励<0.12m都一样+16，PPO对0.06→0.03m无梯度；训练奖励加连续误差惩罚（仅训练/评测不变），使精度方向有梯度；这是工程奖励适配，不是改成功判据。
+6. **为什么MPC模型不是四旋翼推力/角速度？** → 本任务控制接口是PX4 Offboard速度；用一阶速度环视觉伺服模型与训练环境一致；保留了可微优化层/学习代价/输入约束核心；完整四旋翼模型与rotor约束是后续工作；真实PX4模型失配正是对我们sim2real的检验。
+7. **AC-MPC比原方法/MPCC/上一版DRL好吗？** → 以25轮为准：成功率均25/25；最终落点/下降RMSE/终端/接近/倾角/求解耗时见四方法表；相对上一版DRL的改进见最终落点均值 8.16→7.71 cm、下降 RMSE 0.383→0.119 m、终端最大 0.246→0.164 m、接近时间 10.49→3.36 s、单步求解 1.10→6.44 ms；相对原/MPCC按统计显著性解读，不预设全面超越。原方法下降RMSE最优/最轻量，MPCC接近最快，DRL-SAC最保守，AC-MPC用MPC先验+学习代价取得其位置；各有取舍。
+8. **代价/局限？** → 每步求解约6.44 ms（vs MLP 1.1ms、MPCC 6.2ms），训练10min；展开式梯度方差（后期误差波动，靠best checkpoint）；模型简化非四旋翼推力级；未做Cholesky/Full矩阵消融、风扰/参数扫描/值函数-MPC关系/实机；观测仍特征级非raw-image；仅直道0.25m/s仿真。
+9. **论文2里哪部分没做？** → 未做完整diffMPC[31]隐式微分与rotor-level thrust/rate模型；未做论文的BEM高保真OOD评测、wind gust/动力学参数变化/Cholesky-Full消融/值函数-MPC代价关系分析/实机竞速；这些在ACMPC_PRACTICE.md第5节列明。
+10. **一句话总结这次改进** → 按论文2把“纯MLP的DRL-SAC”升级为“神经代价图+可微MPC+PPO+MPVE”的AC-MPC（DRL v2）：仿真交接误差减半、回报大幅提升；真实25轮全部成功、落点厘米级，并给出四方法同任务统计对照与诚实局限。

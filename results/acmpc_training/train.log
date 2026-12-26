@@ -1,0 +1,15 @@
+[nominal] {"n": 30, "success_lt_0_35": 1.0, "success_lt_0_22": 1.0, "final_err_mean": 0.06324934315550484, "final_err_median": 0.0670436651301562, "final_err_max": 0.12829430053778057, "return_mean": -12.717916233198869, "steps_mean": 309.3, "timeouts": 0, "outcomes": {"reached_terminal": 30}}
+  iter 01/12 steps  2048 eval succ=1.00 strict=1.00 err=0.0626 return=-15.21 | actor=-0.0038 critic=22.118 mpve=2.401 std=0.150 kl=0.0047 wall=42s
+  iter 02/12 steps  4096 eval succ=1.00 strict=1.00 err=0.0650 return=-16.35 | actor=-0.0042 critic=20.094 mpve=2.570 std=0.150 kl=0.0050 wall=116s
+  iter 03/12 steps  6144 eval succ=1.00 strict=1.00 err=0.0584 return=-18.51 | actor=-0.0049 critic=15.219 mpve=1.884 std=0.149 kl=0.0021 wall=168s
+  iter 04/12 steps  8192 eval succ=1.00 strict=1.00 err=0.0526 return=-14.39 | actor=-0.0010 critic=13.050 mpve=1.896 std=0.149 kl=0.0053 wall=204s
+  iter 05/12 steps 10240 eval succ=1.00 strict=1.00 err=0.0469 return=-12.69 | actor=-0.0031 critic=8.120 mpve=1.450 std=0.149 kl=0.0024 wall=242s
+  iter 06/12 steps 12288 eval succ=1.00 strict=1.00 err=0.0409 return=-12.04 | actor=-0.0055 critic=6.052 mpve=1.222 std=0.149 kl=0.0028 wall=281s
+  iter 07/12 steps 14336 eval succ=1.00 strict=1.00 err=0.0429 return=-10.81 | actor=-0.0035 critic=3.648 mpve=1.050 std=0.148 kl=0.0040 wall=321s
+  iter 08/12 steps 16384 eval succ=1.00 strict=1.00 err=0.0378 return=-11.01 | actor=-0.0054 critic=2.237 mpve=0.783 std=0.148 kl=0.0025 wall=357s
+  iter 09/12 steps 18432 eval succ=1.00 strict=1.00 err=0.0358 return=-9.14 | actor=-0.0075 critic=1.681 mpve=1.076 std=0.148 kl=0.0046 wall=393s
+  iter 10/12 steps 20480 eval succ=1.00 strict=1.00 err=0.0365 return=-5.98 | actor=-0.0052 critic=1.945 mpve=1.271 std=0.148 kl=0.0099 wall=429s
+  iter 11/12 steps 22528 eval succ=1.00 strict=1.00 err=0.0421 return=-6.88 | actor=-0.0038 critic=1.505 mpve=1.257 std=0.148 kl=0.0107 wall=466s
+  iter 12/12 steps 24576 eval succ=1.00 strict=1.00 err=0.0551 return=-5.48 | actor=-0.0042 critic=1.771 mpve=1.334 std=0.148 kl=0.0039 wall=502s
+[DONE] best_iter=10 best_is_nominal=False nom_err=0.0659 acmpc_err=0.0329 nom_ret=-6.97 acmpc_ret=-0.74 wall=613.9s
+ACMPC_TRAIN_EXIT=0

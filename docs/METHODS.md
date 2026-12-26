@@ -124,10 +124,16 @@ MPCC 与原方法共用：多车域 YOLO 检测、捕获时姿态/延迟补偿�
 - **论文依据与定位**：受 Ladosz et al.（IEEE RA-L 2024，原始图像端到端视觉 DRL 移动平台降落、完整三维速度、领域随机化）与 Shin et al.（IEEE RA-L 2026，主动感知）启发，并参照 Romero et al.（IEEE T-RO 2026，论文2，Actor–Critic MPC）的“RL+MPC 互补”思想。本仓库实现的是**特征级视觉观测的 SAC**（不是 raw-image 端到端逐位复现）：19 维观测（检测框中心/尺度、视觉像素几何地面偏移、视觉偏移差分 EMA、视觉派生目标速度、高度/高度误差、飞控 NED 速度、上一步指令、测量年龄；**无真值相对位置/真实目标速度输入**）→ 3 维 NED 速度 `(1.0,1.0,0.5)·a`，水平限幅1.35 m/s。SAC：Gaussian actor 256×256、双 Q critic+target EMA、自动温度（目标熵−3）；先由**只用同一观测的解析教师**采集 120 条示范（约3.7万步），BC 30 epochs 热启动，再加 BC 正则（λ=15）在线 SAC 24 000 步；按留出种子选择 SAC 更新后检查点（best step 18 000），部署取确定性均值。训练环境为自建轻量视觉伺服仿真（一阶速度环 τ0.13–0.28 s、执行延迟0.04–0.12 s、相机捕获延迟0.08–0.12 s、像素/尺度/高度噪声、随机丢帧、世界系常值扰动、目标速度0.20–0.31 m/s、宽锁定分布）。训练/调试/消融细节见 `docs/DRL_PRACTICE.md`，代码 `pv/drl_policy.py`、`pv/drl_env.py`、`scripts/train_drl_sac.py`。
 - **部署差异**：DRL 的观测/动作契约与训练共用函数；真实部署对 `vt_est` 做0.8/0.2 EMA+物理限幅（north±0.25、east[0.02,0.48]）以抑制帧间 bbox 像素噪声；高度参考下限延伸至1.80 m 以稳定穿过2.06 m终端触发；视觉丢失>0.8 s 保持上一步速度；终端仍由共享红板粗-精+盲降接管（三方法一致）。除上述 DRL 控制相关差异外，感知/终端/任务/成功判据/25轮协议完全相同。
 
-## 7. 重复实验协议（25 次/方法）
+### 6.5 DRL v2：AC-MPC（按论文2改进；`pv/acmpc.py`、`scripts/train_acmpc.py`）
+- **论文依据**：Romero et al., *Actor–Critic MPC: Differentiable Optimization Meets Reinforcement Learning for Agile Flight*, IEEE T-RO 42, 2026, DOI 10.1109/TRO.2025.3644945（工作区 `论文2.pdf`）。论文将**可微 MPC 作为 actor 最后一层**，用 RL 学习 MPC 的二次代价矩阵/线性项，并保留 MPC 的模型预测与输入约束，提出 **MPVE** 用 MPC 预测做值函数扩展。
+- **本实现**：21维观测→`CostMap`（2×192 MLP）输出每步对角 `Q_k(6),R_k(3),p_k(6),r_k(3)`（N=10）+终端 `P(6),p_N(6)`；Q/R/P 用 sigmoid 正定有界（[0.05,20]/[0.1,60]），线性项 tanh 有界（±1.5/±1）；标称 tracking-MPC 权重初始化。`DiffMPC`：6状态 `[e_n,e_e,h,v_n,v_e,v_d]`、3输入速度；一阶速度环模型 τ=0.16、Δt=0.04、N=10；输入盒约束 `|u_n|,|u_e|≤0.95, |u_d|≤0.45 m/s`；代价在误差坐标展开成30维box-QP，用**25/40步展开FISTA投影梯度**求解并反传到代价图；输出首步速度经 `action_to_velocity` 部署。**PPO**：Gaussian探索 N(MPC输出,σ²)（σ可学习，初值0.15）、clip=0.2、GAE(γ=.99,λ=.95)、4 epochs×minibatch256、actor lr3e-4/critic lr5e-4；ValueCritic 10维物理状态→256×2→1。**MPVE**：H=4步MPC预测状态/动作→预测奖励/终止→TD-k递推目标，value loss = TD MSE + 0.5·MPVE MSE。
+- **训练奖励适配**：原分级终端奖励<0.12 m均+16，对进一步降交接误差无梯度；训练奖励额外加 `−60·final_err`（仅训练/MPVE，成功判据与评测不变）；总24 576 env steps、约10.2 min CPU（4线程）；按验证集 `20·strict−60·err+0.1·return` 选 **best_iter=10**（SAC/PPO更新后，不是标称初始）。仿真40留出种子：标称MPC交接误差0.0659 m/回报−6.97 → AC-MPC **0.0329 m/回报−0.74**，成功/严格成功100%；详见 `docs/ACMPC_PRACTICE.md`。
+- **真实25轮**：`trials_acmpc_01..25`；结果/四方法统计见 `docs/TRIALS_100.md`；与上一版 DRL-SAC 的对比/差异/局限见 `docs/ACMPC_PRACTICE.md`。**与论文2差异**：MPC模型为PX4速度接口下的一阶视觉伺服模型（非完整四旋翼推力/角速度模型）、求解为展开FISTA（非diffMPC[31]隐式/定制求解）、观测为特征级非raw-image、未做Cholesky/Full消融/风扰/参数扫描/BEM/值函数-代价关系/实机。
+
+## 7. 重复实验协议（25 次/方法，四方法共 100 轮）
 
 - 每轮 `scripts/run_single_trial.sh` 重新启动全新 PX4 SITL + Gazebo 实例；`scripts/run_batch_trials.sh` 串行执行 25 轮并记录每轮结果到 `results/batch_<prefix>.log`。
-- 原方法：`trials_original_01..25`；MPCC：`trials_mpcc_01..25`；DRL-SAC：`trials_drl_01..25`；`--controller original|mpcc|drl --yolo-period=1`，其余参数一致（`config.json` 随每轮保存）。
+- 原方法：`trials_original_01..25`；MPCC：`trials_mpcc_01..25`；DRL-SAC：`trials_drl_01..25`；AC-MPC：`trials_acmpc_01..25`；`--controller original|mpcc|drl|acmpc --yolo-period=1`，其余参数一致（`config.json` 随每轮保存）。
 - 成功判据：触地 + 带动力随车 3 s + 停桨随车 2 s 全过程中 `|drone_xy - target_xy| < 0.55 m` 且 `h_true < 0.10 m`、无提前越界/丢失。
 - 指标来自 Gazebo 真值位姿（仅用于评估/日志/终止安全判定/视频俯视图；水平控制反馈仅用视觉偏移+姿态同步+高度）。
 - 所有失败/异常均保留在逐轮表与日志中；仅对**已确认的预检上电异常**在加入姿态稳定守卫后重跑（`trials_original_04` 首跑初始 yaw≈79.8°、`trials_mpcc_09` 首跑 yaw≈−17.5°导致翻滚；首跑日志归档 `results/diagnostics/`，重跑成功计入有效轮次；报告中同时说明）。DRL 批次由 `run_batch_trials.sh` 对 `failed_preflight`/无 summary 自动归档并最多重试3次；详见 `docs/TRIALS_75.md`。
@@ -152,6 +158,11 @@ MPCC 与原方法共用：多车域 YOLO 检测、捕获时姿态/延迟补偿�
 | DRL 调试 | 纯 SAC 短训评估全超时/策略漂移 | 探索漂移、极端动作；终止阈值2.02比稳态2.06–2.08更严 | 教师示范+BC热启动+BC正则；终止改2.06、高度参考1.80；选SAC检查点 |
 | DRL pilot1/2 | pilot1下降RMSE1.17 m；pilot2下降RMSE0.34 m、终端入口0.52 m | 锁定晚/边界 e_n2.87,e_e0.06在旧训练分布外→东向过冲；真实 `vt_est` 帧差噪声大+东向执行慢 | 扩大锁定/速度分布重训（120示范/24k步）；部署 vt_est EMA+限幅；pilot3下降RMSE0.246 m、终端入口0.025 m、落点0.157 m成功；pilot不计入25轮 |
 
+| DRL pilot1/2 | pilot1下降RMSE1.17 m；pilot2下降RMSE0.34 m、终端入口0.52 m | 锁定晚/边界 e_n2.87,e_e0.06在旧训练分布外→东向过冲；真实 `vt_est` 帧差噪声大+东向执行慢 | 扩大锁定/速度分布重训（120示范/24k步）；部署 vt_est EMA+限幅；pilot3下降RMSE0.246 m、终端入口0.025 m、落点0.157 m成功；pilot不计入25轮 |
+| AC-MPC调试（DRL v2） | 标称MPC早期垂直方向反了/全部timeout | 附加观测中 descending_flag 与 h_des/4.5 索引写反 | 修正索引后标称MPC 40/40严格成功；真实pilot `acmpc_v1_test`落点0.046 m、`acmpc_v2_test`0.069 m |
+| AC-MPC PPO初期 | 小rollout（512步/轮）噪声大、回报变差；原始分级终端奖励对<0.12 m无梯度 | PPO梯度方差高；终端奖励平台；后期误差回升 | 2048步/轮、精确标称代价初始化、std0.15、lr3e-4；训练奖励加−60·final_err；按验证集选best_iter10；末期波动靠checkpoint选择 |
+| AC-MPC deploy | 真实Pilot1/2成功；batch trial02首跑预检异常 | PX4上电EKF姿态未收敛（与之前同类） | 自动归档`results/diagnostics/`并重试成功；AC-MPC结果见TRIALS_100 |
+
 ## 9. 已知限制
 
 - **MPCC 在本高 RTF 设置下的表现**：25 轮中 MPCC 全部成功且接近更快，但下降段横向误差（RMSE 0.272 m）明显大于原方法（0.135 m），呈约 3 s 周期的横向欠阻尼振荡；原因是固定权重/固定速度环模型的 MPCC 对 RTF≈1 时控制循环/执行延迟更敏感，且代价中未显式使用实测速度阻尼。其最终落点中位数与原方法相同（6.2 cm），但均值/尾部更大（9.2 cm、最大 30.5 cm）。早期 RTF≈0.4 的 pilot 中 MPCC 下降 RMSE 约 0.13 m，说明可通过延迟建模、在线模型辨识/调权重（更小 q_c/vmax、更大 q_du 或增加实测速度阻尼项）改善；本仓库如实报告 25 轮结果，未选择性删除较差的 MPCC 轮次。
@@ -161,6 +172,8 @@ MPCC 与原方法共用：多车域 YOLO 检测、捕获时姿态/延迟补偿�
 - 仿真中相机几何补偿与目标速度回归使用 Gazebo 位姿（充当高质量 VIO/定位），高度/触地判据用真值；实机需替换为飞控姿态、VIO/里程计与测距传感器并验证噪声/延迟。
 - 逐帧 YOLO 在 CPU 上约 100–135 ms，GPU/TensorRT 可降低；世界关闭阴影是为软渲染加速，视觉域适应模型在新世界重新验证过 25 轮+旧帧误检测试，但真实光照变化需再验证。
 - 预检姿态稳定守卫规避了 PX4 上电偶发姿态未收敛；不能保证其他非确定性仿真异常完全不出现。
+
+- **AC-MPC（DRL v2）局限**：见 `docs/ACMPC_PRACTICE.md` 第5节：MPC模型为简化速度环模型、FISTA展开求解/梯度方差、未做论文完整消融与OOD/风扰/实机、特征级观测、直道0.25m/s仿真；按实测与统计说话，不宣称全面超越原方法/MPCC。
 
 ## 10. 引用与致谢
 

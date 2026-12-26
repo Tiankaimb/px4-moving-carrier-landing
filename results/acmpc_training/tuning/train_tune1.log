@@ -1,0 +1,6 @@
+[nominal] {"n": 20, "success_lt_0_35": 1.0, "success_lt_0_22": 1.0, "final_err_mean": 0.06243530348989912, "final_err_median": 0.06412843363250263, "final_err_max": 0.08594380909973447, "return_mean": -17.104892309996984, "steps_mean": 312.65, "timeouts": 0, "outcomes": {"reached_terminal": 20}}
+  iter 01/8 steps   512 eval succ=1.00 strict=1.00 err=0.0793 return=-18.19 | actor=-0.0091 critic=29.329 mpve=1.410 std=0.220 kl=0.0142 wall=20s
+  iter 02/8 steps  1024 eval succ=1.00 strict=1.00 err=0.0891 return=-20.83 | actor=-0.0053 critic=35.077 mpve=3.646 std=0.220 kl=0.0055 wall=41s
+  iter 03/8 steps  1536 eval succ=1.00 strict=1.00 err=0.0878 return=-22.43 | actor=-0.0072 critic=9.525 mpve=2.121 std=0.219 kl=0.0093 wall=63s
+  iter 04/8 steps  2048 eval succ=1.00 strict=1.00 err=0.0798 return=-13.85 | actor=-0.0028 critic=10.119 mpve=1.467 std=0.218 kl=0.0002 wall=85s
+  iter 05/8 steps  2560 eval succ=1.00 strict=1.00 err=0.0931 return=-17.25 | actor=-0.0075 critic=22.458 mpve=2.934 std=0.218 kl=0.0000 wall=107s

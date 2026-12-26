@@ -1,0 +1,68 @@
+{
+  "algorithm": "Actor-Critic MPC: neural cost map -> differentiable MPC (unrolled FISTA box-QP) -> PPO + MPVE",
+  "paper": "Romero et al., IEEE T-RO 42, 2026, DOI 10.1109/TRO.2025.3644945",
+  "actor_obs_dim": 21,
+  "critic_state_dim": 10,
+  "mpc_N": 10,
+  "mpc_dt": 0.04,
+  "mpc_iters_eval": 40,
+  "mpc_iters_train": 25,
+  "mpve_horizon": 4,
+  "cost_map_hidden": 192,
+  "critic_hidden": 256,
+  "hyperparams": {
+    "rollout_steps": 2048,
+    "iterations": 12,
+    "epochs": 4,
+    "minibatch": 256,
+    "lr_actor": 0.0003,
+    "terminal_err_penalty": 60.0,
+    "lr_critic": 0.0005,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "clip": 0.2,
+    "ent_coef": 0.001,
+    "vf_coef": 0.5,
+    "mpve_coef": 0.5,
+    "mpve_horizon": 4,
+    "mpc_iters": 25,
+    "eval_every": 1,
+    "eval_episodes": 30,
+    "seed": 20261227,
+    "std_init": 0.15,
+    "tag": "acmpc"
+  },
+  "best_iter": 10,
+  "best_is_nominal": false,
+  "eval_nominal_40": {
+    "n": 40,
+    "success_lt_0_35": 1.0,
+    "success_lt_0_22": 1.0,
+    "final_err_mean": 0.0659159636584413,
+    "final_err_median": 0.0689585629504243,
+    "final_err_max": 0.10028631778605096,
+    "return_mean": -6.969698680858673,
+    "steps_mean": 305.575,
+    "timeouts": 0,
+    "outcomes": {
+      "reached_terminal": 40
+    }
+  },
+  "eval_acmpc_40": {
+    "n": 40,
+    "success_lt_0_35": 1.0,
+    "success_lt_0_22": 1.0,
+    "final_err_mean": 0.03286967395608288,
+    "final_err_median": 0.03284699757784095,
+    "final_err_max": 0.062141264373965395,
+    "return_mean": -0.7414443677466014,
+    "steps_mean": 304.7,
+    "timeouts": 0,
+    "outcomes": {
+      "reached_terminal": 40
+    }
+  },
+  "wall_seconds": 613.2976536750793,
+  "env_steps": 24576,
+  "note": "feature-level visual observation; diagonal Q/R/P via sigmoid in [0.05,20]/[0.1,60]; linear p/r via tanh; box input constraints; PPO+MPVE implemented from scratch; nominal tracking-MPC cost initialisation."
+}

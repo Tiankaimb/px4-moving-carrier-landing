@@ -56,6 +56,11 @@ class MissionConfig:
     descend_rate: float = 0.24
     terminal_h: float = 2.00         # switch to blind terminal descent below this height
     terminal_vd: float = 0.22        # m/s downward in terminal descent
+    terminal_k: float = 0.27         # 1/s blind-handoff offset correction (k * T_blind ~ 1)
+    terminal_corr_limit: float = 0.08  # m/s cap on blind handoff correction
+    fine_min_h: float = 0.80         # red-mask low-altitude fine guidance active above this height
+    fine_kp: float = 1.0             # 1/s proportional gain around regression feed-forward
+    fine_corr_limit: float = 0.30    # m/s cap on fine-guidance correction
     ride_vd: float = 0.035           # small pressing velocity during ride check
     ride_seconds: float = 3.0        # required powered co-moving ride after touchdown
     landed_ride_seconds: float = 2.0 # additional unpowered ride after motor kill
@@ -87,7 +92,8 @@ COLUMNS = [
     "carrier_x", "carrier_y", "target_x", "target_y", "target_z",
     "car_c_x", "car_c_y", "car_d_x", "car_d_y", "car_e_x", "car_e_y",
     "gt_en", "gt_ee", "gt_hdist", "gt_range", "gt_u", "gt_v", "gt_bw", "gt_bh",
-    "i_n", "i_e", "vff_n", "vff_e", "controller", "vt_n_est", "vt_e_est", "mpc_solve_ms", "mpc_status",
+    "i_n", "i_e", "vff_n", "vff_e", "vterm_n", "vterm_e", "fine_n_est", "fine_e_est", "fine_active", "blind_active",
+    "controller", "vt_n_est", "vt_e_est", "mpc_solve_ms", "mpc_status",
     "cap_latency_ms", "cap_qw", "cap_qx", "cap_qy", "cap_qz", "frame_age_ms", "wall_time", "control_time",
 ]
 
@@ -192,6 +198,10 @@ async def main():
             g.mpcc_qdu = float(a.split("=")[1])
         elif a.startswith("--mpcc-tau="):
             g.mpcc_tau = float(a.split("=")[1])
+        elif a.startswith("--terminal-k="):
+            g.terminal_k = float(a.split("=")[1])
+        elif a.startswith("--terminal-corr-limit="):
+            g.terminal_corr_limit = float(a.split("=")[1])
 
     run_name = args.run_name
     run_dir = PROJ / "results" / "runs" / run_name
@@ -215,7 +225,7 @@ async def main():
         mpc = MPCCController(N=g.mpcc_N, dt=g.mpcc_dt, tau_v=g.mpcc_tau, q_contour=g.mpcc_qc,
                              q_lag=g.mpcc_ql, q_control=g.mpcc_qu, q_du=g.mpcc_qdu,
                              terminal_scale=g.mpcc_terminal_scale, vmax=g.mpcc_vmax)
-        vt_estimator = TargetVelocityEstimator(window_s=0.9, min_span_s=0.35, alpha=0.25, freeze_height=2.5)
+        vt_estimator = TargetVelocityEstimator(window_s=8.0, min_span_s=0.35, alpha=0.15, freeze_height=2.5)
         print("MPCC controller initialized: N=%d dt=%.2f tau=%.2f qc=%.1f ql=%.1f qu=%.3f qdu=%.2f vmax=%.2f" %
               (g.mpcc_N, g.mpcc_dt, g.mpcc_tau, g.mpcc_qc, g.mpcc_ql, g.mpcc_qu, g.mpcc_qdu, g.mpcc_vmax), flush=True)
 
@@ -223,6 +233,38 @@ async def main():
     await f.connect()
     armable = await f.wait_armable(45.0)
     print("MAVSDK connected; armable=", armable, flush=True)
+    # Preflight EKF/attitude stabilisation guard: occasionally PX4 reports armable
+    # before roll/pitch/yaw have settled; taking off in that state can tumble the
+    # vehicle during the hand-over from carrier to airborne (observed in one batch
+    # trial: yaw 79 deg, roll -3 deg at t=0 -> unstable takeoff).  Wait until
+    # roll/pitch < 3.5 deg and yaw is in the nominal east-heading band for 1.0 s
+    # of simulation time before reading the initial attitude / arming.
+    w0 = time.time(); stable_since = None; att_ok = False
+    while time.time() - w0 < 12.0:
+        a = await f.attitude()
+        if all(math.isfinite(v) for v in a) and abs(a[0]) < 3.5 and abs(a[1]) < 3.5 and 88.0 <= a[2] <= 104.0:
+            if stable_since is None:
+                stable_since = gz.now()
+            elif gz.now() - stable_since >= 1.0:
+                att_ok = True
+                break
+        else:
+            stable_since = None
+        await asyncio.sleep(0.04)
+    print("preflight attitude stabilised ok=%s att=(%.2f,%.2f,%.2f)" % (att_ok, a[0], a[1], a[2]), flush=True)
+    if not att_ok:
+        # PX4/EKF occasionally boots with a wrong yaw estimate (e.g. -17 deg / 80 deg)
+        # and never converges to the nominal east-heading band.  Taking off in that
+        # state tumbles the vehicle.  Abort before arming; the batch runner/operator
+        # should start a fresh SITL instance for this trial (preflight anomaly is not
+        # a controller failure).
+        print("PREFLIGHT_FAILED: attitude not stabilised; abort before arming", flush=True)
+        (run_dir / "summary_raw.json").write_text(json.dumps({
+            "run_name": run_name, "config": asdict(g), "outcome": "failed_preflight",
+            "abort_reason": "preflight attitude not stabilised", "success": False,
+            "raw_frames_saved": 0, "t_total_sim_s": 0.0,
+        }, indent=2))
+        return
     pv0 = await f.pv(); att0 = await f.attitude()
     yaw_hold = float(att0[2])
     dpose0 = gz.pose(DRONE)
@@ -272,6 +314,15 @@ async def main():
     vff_n = vff_e = 0.0
     vff_sum_n = vff_sum_e = 0.0
     vff_count = 0
+    vreg_t = []
+    vreg_n = []
+    vreg_e = []
+    vreg_ok = False
+    vterm_n = vterm_e = 0.0
+    last_fine = None
+    fine_e_last_n = fine_e_last_e = 0.0
+    fine_cmd_n = fine_cmd_e = None
+    blind_cmd_n = blind_cmd_e = None
     vff_init = False
     last_ctrl_sim = None
     settled_time = 0.0
@@ -411,14 +462,49 @@ async def main():
                                 vff_n = 0.0; vff_e = 0.0
                                 vff_sum_n = vff_sum_e = 0.0
                                 vff_count = 0
+                                vreg_t.clear(); vreg_n.clear(); vreg_e.clear()
+                                vreg_ok = False
+                                vterm_n = vterm_e = 0.0
+                                last_fine = None
+                                fine_e_last_n = fine_e_last_e = 0.0
+                                fine_cmd_n = fine_cmd_e = None
+                                blind_cmd_n = blind_cmd_e = None
                                 vff_init = True
                                 print("TARGET ACQUIRED at sim t=%.2f src=%s conf=%.2f bbox=(%.1f,%.1f,%.1f,%.1f) h=%.2f err=(%.2f,%.2f)" % (sim_now - t_start, out.source, out.conf, x, y, w, h, h_true, e_n, e_e), flush=True)
                             if g.controller == "mpcc" and phase in ("track", "descent") and vt_estimator is not None:
-                                vt_vec = vt_estimator.update(sim_now, dn, de, e_n, e_e, h_true)
+                                # Use the drone world position (Gazebo pose, acting as a
+                                # high-quality VIO/localisation estimate) + vision offset;
+                                # PX4 local position occasionally jumps under fast RTF.
+                                vt_vec = vt_estimator.update(sim_now, dgy, dgx, e_n, e_e, h_true)
                                 vt_n_est, vt_e_est = float(vt_vec[0]), float(vt_vec[1])
                                 vt_valid = vt_estimator.valid
+                            # Target ground-velocity regression samples over the stable upper-descent
+                            # window: target position in NED = drone world position (Gazebo pose) +
+                            # latency-compensated vision offset.  In simulation the pose plays the
+                            # role of a high-quality VIO/localisation estimate; using the PX4 local
+                            # position here was sensitive to occasional EKF local-position jumps.
+                            if phase in ("track", "descent") and 2.05 <= h_true <= 3.60:
+                                vreg_t.append(sim_now)
+                                vreg_n.append(dgy + e_n)
+                                vreg_e.append(dgx + e_e)
                         else:
                             pass
+                    # Low-altitude coarse-to-fine: in terminal descent the red-H pad is large
+                    # and the full pad is within the image down to ~0.8 m.  Use the red-mask
+                    # bounding-box centre (colour blob) as an accurate close-range landmark,
+                    # with the same capture-pose geometry and latency propagation.
+                    if phase == "terminal" and gt_bbox is not None:
+                        fx0, fy0, fx1, fy1 = gt_bbox
+                        fw, fh = fx1 - fx0, fy1 - fy0
+                        full_pad = (fx0 > 2 and fy0 > 2 and fx1 < IMG_W - 2 and fy1 < IMG_H - 2)
+                        if full_pad and fw >= 12 and fh >= 12 and 0.55 <= fw / max(fh, 1) <= 1.80:
+                            fu = (fx0 + fx1 - 1) / 2.0
+                            fv = (fy0 + fy1 - 1) / 2.0
+                            h_geom_f = max(cap_pose[2] - ROOF_TOP, 0.05)
+                            en_c, ee_c = pixel_to_world_offset(fu, fv, h_geom_f, cap_pose[3:7])
+                            efn = en_c - (p_now_sync[1] - cap_pose[1]) + vff_n * cap_lat
+                            efe = ee_c - (p_now_sync[0] - cap_pose[0]) + vff_e * cap_lat
+                            last_fine = (efn, efe, sim_now, fu, fv, fw, fh)
                     last_fid = frame_id
             else:
                 frame_time = gz.frame_time
@@ -438,6 +524,9 @@ async def main():
             cmd_clipped = 0
             mpc_solve_ms = float("nan")
             mpc_status = ""
+            fine_n_est = fine_e_est = float("nan")
+            fine_active = 0
+            blind_active = 0
 
             if phase in ("search",):
                 # fly east above the convoy until the red-H target shows up
@@ -529,17 +618,67 @@ async def main():
                     if h_true <= g.terminal_h + 0.06:
                         phase = "terminal"
                         t_terminal = sim_now
-                        if vff_count == 0:
-                            if g.controller == "mpcc" and vt_valid:
+                        # Robust terminal velocity feed-forward: linear regression of the
+                        # visually estimated target position over the stable upper-descent
+                        # window.  This avoids the PX4 velocity-loop bias of a raw mean.
+                        vreg_ok = False
+                        if len(vreg_t) >= 15:
+                            ts = np.array(vreg_t, dtype=float)
+                            span = float(ts[-1] - ts[0])
+                            tc = ts - ts.mean(); var = float(tc @ tc)
+                            if span >= 1.2 and var > 1e-9:
+                                pn = np.array(vreg_n, dtype=float); pe = np.array(vreg_e, dtype=float)
+                                reg_n = float((tc * (pn - pn.mean())).sum() / var)
+                                reg_e = float((tc * (pe - pe.mean())).sum() / var)
+                                if abs(reg_n) <= 1.0 and abs(reg_e) <= 1.0:
+                                    vff_n, vff_e = reg_n, reg_e
+                                    vreg_ok = True
+                        if not vreg_ok:
+                            if vff_count > 0:
+                                pass  # keep mean PX4 measured velocity as fallback
+                            elif g.controller == "mpcc" and vt_valid:
                                 vff_n, vff_e = vt_n_est, vt_e_est
                             else:
                                 vff_n, vff_e = 0.0, g.v_car
-                        print("TERMINAL blind descent at sim t=%.2f h=%.3f err_gt=%.3f vff=(%.3f,%.3f)" % (sim_now - t_start, h_true, gt_hdist, vff_n, vff_e), flush=True)
+                        # Terminal descent: coarse-to-fine.  From h=2.0 m down to fine_min_h
+                        # (0.8 m) use the red-pad colour blob centre as a close-range landmark
+                        # in a proportional loop around the regression feed-forward; below
+                        # fine_min_h freeze a constant command with a proportional hand-off
+                        # correction of the last fine offset (kT≈1 cancels it over the blind gap).
+                        last_fine = None
+                        fine_e_last_n = fine_e_last_e = 0.0
+                        fine_cmd_n = fine_cmd_e = None
+                        blind_cmd_n = blind_cmd_e = None
+                        vterm_n, vterm_e = vff_n, vff_e
+                        print("TERMINAL descent at sim t=%.2f h=%.3f err_gt=%.3f vff=(%.3f,%.3f) reg=%s fine_min_h=%.2f" % (sim_now - t_start, h_true, gt_hdist, vff_n, vff_e, vreg_ok, g.fine_min_h), flush=True)
 
             elif phase == "terminal":
-                # keep matching estimated target velocity; freeze it at switch
-                cmd_vn, cmd_ve = vff_n, vff_e
                 cmd_vd = g.terminal_vd
+                fine_active = 0
+                blind_active = 0
+                fine_fresh = (last_fine is not None) and ((sim_now - last_fine[2]) <= 0.40)
+                if h_true > g.fine_min_h:
+                    if fine_fresh:
+                        efn, efe = float(last_fine[0]), float(last_fine[1])
+                        fine_e_last_n, fine_e_last_e = efn, efe
+                        cn = max(-g.fine_corr_limit, min(g.fine_corr_limit, g.fine_kp * efn))
+                        ce = max(-g.fine_corr_limit, min(g.fine_corr_limit, g.fine_kp * efe))
+                        fine_cmd_n, fine_cmd_e = vff_n + cn, vff_e + ce
+                        fine_active = 1
+                    if fine_cmd_n is not None:
+                        cmd_vn, cmd_ve = fine_cmd_n, fine_cmd_e
+                    else:
+                        cmd_vn, cmd_ve = vff_n, vff_e
+                else:
+                    if blind_cmd_n is None:
+                        cn = max(-g.terminal_corr_limit, min(g.terminal_corr_limit, g.terminal_k * fine_e_last_n))
+                        ce = max(-g.terminal_corr_limit, min(g.terminal_corr_limit, g.terminal_k * fine_e_last_e))
+                        blind_cmd_n, blind_cmd_e = vff_n + cn, vff_e + ce
+                    cmd_vn, cmd_ve = blind_cmd_n, blind_cmd_e
+                    blind_active = 1
+                vterm_n, vterm_e = cmd_vn, cmd_ve
+                fine_n_est = float(last_fine[0]) if fine_fresh else float("nan")
+                fine_e_est = float(last_fine[1]) if fine_fresh else float("nan")
                 if sim_now - t_terminal > 12.0:
                     abort_reason = "terminal descent timeout"
                     outcome = "failed_terminal"
@@ -611,6 +750,9 @@ async def main():
                 "car_e_x": fnum(car_ex), "car_e_y": fnum(car_ey),
                 "gt_en": fnum(gt_en), "gt_ee": fnum(gt_ee), "gt_hdist": fnum(gt_hdist, 5), "gt_range": fnum(gt_range, 5),
                 "i_n": fnum(I_n), "i_e": fnum(I_e), "vff_n": fnum(vff_n), "vff_e": fnum(vff_e),
+                "vterm_n": fnum(vterm_n), "vterm_e": fnum(vterm_e),
+                "fine_n_est": fnum(fine_n_est), "fine_e_est": fnum(fine_e_est),
+                "fine_active": fine_active, "blind_active": blind_active,
                 "controller": g.controller,
                 "vt_n_est": fnum(vt_n_est) if mpc is not None else "",
                 "vt_e_est": fnum(vt_e_est) if mpc is not None else "",

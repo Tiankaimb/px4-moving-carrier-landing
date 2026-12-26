@@ -1,0 +1,7 @@
+frame 0 / 450 phase on_carrier
+frame 100 / 450 phase search
+frame 200 / 450 phase track
+frame 300 / 450 phase descent
+frame 400 / 450 phase ride
+VIDEO_DONE /home/dsh/px4_vehicle_mission/media/original_moving_landing_demo.mp4 frames 508 fps 10 duration_s 50.8 size_MB 3.19
+ORIG_EXIT=0

@@ -1,0 +1,14 @@
+[12:51:37] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[12:51:44] mission: controller=mpcc run=trials_mpcc_09 yolo_period=1
+[12:52:56] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_mpcc_09.log)
+Traceback (most recent call last):
+    raise RuntimeError("cannot join current thread")
+RuntimeError: cannot join current thread
+TARGET ACQUIRED at sim t=18.22 src=yolo conf=0.91 bbox=(56.5,40.6,50.1,48.9) h=4.10 err=(2.20,1.72)
+LOCK STABLE -> DESCENT at sim t=21.32 err_vis=(0.181,-0.051) gt_hdist=0.217 h=4.10 I=(0.000,0.000) vff=(0.000,0.000)
+TERMINAL descent at sim t=30.80 h=2.055 err_gt=0.164 vff=(-0.000,0.255) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=40.13 h=0.033 gt_hdist=0.210 vff=(-0.000,0.255) target_x=15.071
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.253 max_hdist=0.262 mean_h=0.002 target_x=15.820
+UNPOWERED RIDE END at sim t=45.17 hdist=0.257 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=45.17
+[12:52:56] stopping simulation ...

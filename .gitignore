@@ -7,8 +7,7 @@ __pycache__/
 
 # Large / regenerable artifacts
 results/runs/*/rawframes/
-results/video_qa/
-results/video_qa2/
+results/video_qa*/
 /runs/
 
 # Local temp

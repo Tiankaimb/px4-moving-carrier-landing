@@ -405,7 +405,14 @@ def make_outro(summary, m):
         rr(d, (x, y, x + 372, y + 188), radius=14, fill=PANEL, outline=BORDER)
         d.text((x + 18, y + 14), title_s, font=F(21, True), fill=CYAN if i < 5 else GREEN)
         d.multiline_text((x + 18, y + 54), body, font=F(16), fill=TEXT, spacing=8)
-    d.text((64, 668), "全部数据来自本次 PX4 SITL + Gazebo Harmonic 闭环飞行；检测器为多车域适应YOLO11n；原方法YOLO周期锚定+KCF逐帧，MPCC逐帧YOLO测量。", font=F(15), fill=MUTED)
+    ctrl = RUN_META.get("controller", "original"); yper = int(RUN_META.get("yolo_period", 3))
+    if ctrl == "mpcc":
+        foot = "本视频为25轮重复测试中的代表性成功试飞（MPCC）。检测器：多车域适应YOLO11n；控制：MPCC轮廓/滞后预测（OSQP）；终端：红板质心粗-精视觉引导。"
+    elif yper <= 1:
+        foot = "本视频为25轮重复测试中的代表性成功试飞（原方法）。检测器：多车域适应YOLO11n（逐帧）；控制：PI-D+视觉速度前馈+终端红板质心精定位。"
+    else:
+        foot = "全部数据来自 PX4 SITL + Gazebo Harmonic 闭环飞行；检测器为多车域适应YOLO11n，原方法为YOLO周期锚定+KCF逐帧，MPCC为逐帧YOLO测量。"
+    d.text((64, 668), foot, font=F(15), fill=MUTED)
     return img
 
 

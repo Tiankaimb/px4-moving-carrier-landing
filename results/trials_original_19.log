@@ -1,0 +1,18 @@
+Gazebo ready; initial vehicles: {'x500_mono_cam_down_0': (0.0, 0.0, 0.426), 'carrier_a': (-0.0, -0.0, -0.0), 'target_b': (5.0, 2.2, 0.0), 'car_c': (2.0, -2.2, 0.0), 'car_d': (-3.0, 2.2, 0.0), 'car_e': (-5.0, -2.2, 0.0)}
+YOLO+KCF loaded
+MAVSDK connected; armable= True
+preflight attitude stabilised ok=True att=(0.00,0.01,95.97)
+initial pv=(-0.008, 0.001, 0.013, -0.004, 0.013, -0.013) att=(0.0, 0.01, 95.97) drone_gz=(0.0, 0.0, 0.427) yaw_hold=95.97
+ARMED on carrier roof
+TAKEOFF from moving carrier commanded at sim t=1.22, carrier_x=0.34, drone_rel_x=-0.005
+airborne h=3.75 at sim t=9.36 -> starting Offboard
+OFFBOARD search started ok=True at sim t=10.68
+TARGET ACQUIRED at sim t=18.28 src=yolo conf=0.89 bbox=(56.2,39.9,51.3,50.2) h=4.11 err=(2.17,1.71)
+LOCK STABLE -> DESCENT at sim t=24.85 err_vis=(0.184,0.007) gt_hdist=0.291 h=4.10 I=(0.039,0.326) vff=(0.000,0.000)
+TERMINAL descent at sim t=34.30 h=2.054 err_gt=0.033 vff=(-0.003,0.254) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=43.66 h=0.033 gt_hdist=0.056 vff=(-0.003,0.254) target_x=15.950
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.061 max_hdist=0.062 mean_h=0.001 target_x=16.702
+MOTORS KILLED at sim t=46.68; observing unpowered ride on moving target
+UNPOWERED RIDE END at sim t=48.69 hdist=0.062 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=48.70
+SUMMARY {"run_name": "trials_original_19", "config": {"name": "default", "controller": "original", "v_car": 0.25, "search_speed": 1.1, "hover_h": 4.1, "takeoff_action_alt": 4.95, "kp": 1.0, "ki": 0.36, "kd": 0.1, "vmax_track": 1.35, "i_limit": 0.45, "kz": 1.25, "vz_limit": 0.85, "descend_rate": 0.24, "terminal_h": 2.0, "terminal_vd": 0.22, "terminal_k": 0.27, "terminal_corr_limit": 0.08, "fine_min_h": 0.8, "fine_kp": 1.0, "fine_corr_limit": 0.3, "ride_vd": 0.035, "ride_seconds": 3.0, "landed_ride_seconds": 2.0, "carrier_ride_s": 1.2, "settle_seconds": 1.0, "max_track_wait": 16.0, "acquire_radius": 2.8, "yolo_period": 1, "conf": 0.25, "mpcc_N": 20, "mpcc_dt": 0.1, "mpcc_tau": 0.16, "mpcc_qc": 4.0, "mpcc_ql": 1.2, "mpcc_qu": 0.3, "mpcc_qdu": 1.0, "mpcc_terminal_scale": 3.0, "mpcc_vmax": 0.95}, "outcome": "success", "abort_reason": null, "success": true, "offboard_started": true, "t_total_sim_s": 48.696, "t_lock_sim_s": 18.276, "t_touchdown_sim_s": 43.656000000000006, "t_kill_sim_s": 46.684, "final_gt_hdist_m": 0.06201592085095518, "final_h_true_m": 0.0001609045208787463, "final_target_x_m": 17.21299982716103, "final_drone_x_m": 17.219104234938634, "final_carrier_x_m": 12.212994435544136, "final_yaw_deg": 96.24967193603516, "touch_z": 0.4267496263467201, "ride_good_time": 2.3200000000000016, "ride_max_hdist": 0.06201592085095518, "ride_mean_hdist": 0.061610624638974584, "raw_frames_saved": 450}

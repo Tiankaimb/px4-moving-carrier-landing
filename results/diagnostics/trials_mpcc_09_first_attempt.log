@@ -1,0 +1,12 @@
+Gazebo ready; initial vehicles: {'x500_mono_cam_down_0': (0.0, 0.0, 0.426), 'carrier_a': (0.0, 0.0, 0.0), 'target_b': (5.0, 2.2, 0.0), 'car_c': (2.0, -2.2, 0.0), 'car_d': (-3.0, 2.2, 0.0), 'car_e': (-5.0, -2.2, 0.0)}
+YOLO+KCF loaded
+MPCC controller initialized: N=20 dt=0.10 tau=0.16 qc=4.0 ql=1.2 qu=0.300 qdu=1.00 vmax=0.95
+MAVSDK connected; armable= True
+preflight attitude stabilised ok=False att=(2.24,-1.48,-17.46)
+initial pv=(0.006, -0.034, 0.023, 0.0, -0.027, 0.004) att=(2.24, -1.48, -17.61) drone_gz=(0.0, 0.0, 0.426) yaw_hold=-17.61
+ARMED on carrier roof
+TAKEOFF from moving carrier commanded at sim t=1.23, carrier_x=0.34, drone_rel_x=-0.002
+airborne h=3.75 at sim t=10.45 -> starting Offboard
+OFFBOARD search started ok=True at sim t=11.76
+MISSION_END outcome=failed_search abort=search timeout: target not detected sim_t=36.97
+SUMMARY {"run_name": "trials_mpcc_09", "config": {"name": "default", "controller": "mpcc", "v_car": 0.25, "search_speed": 1.1, "hover_h": 4.1, "takeoff_action_alt": 4.95, "kp": 1.0, "ki": 0.36, "kd": 0.1, "vmax_track": 1.35, "i_limit": 0.45, "kz": 1.25, "vz_limit": 0.85, "descend_rate": 0.24, "terminal_h": 2.0, "terminal_vd": 0.22, "terminal_k": 0.27, "terminal_corr_limit": 0.08, "fine_min_h": 0.8, "fine_kp": 1.0, "fine_corr_limit": 0.3, "ride_vd": 0.035, "ride_seconds": 3.0, "landed_ride_seconds": 2.0, "carrier_ride_s": 1.2, "settle_seconds": 1.0, "max_track_wait": 16.0, "acquire_radius": 2.8, "yolo_period": 1, "conf": 0.25, "mpcc_N": 20, "mpcc_dt": 0.1, "mpcc_tau": 0.16, "mpcc_qc": 4.0, "mpcc_ql": 1.2, "mpcc_qu": 0.3, "mpcc_qdu": 1.0, "mpcc_terminal_scale": 3.0, "mpcc_vmax": 0.95}, "outcome": "failed_search", "abort_reason": "search timeout: target not detected", "success": false, "offboard_started": true, "t_total_sim_s": 36.97599999999999, "t_lock_sim_s": null, "t_touchdown_sim_s": null, "t_kill_sim_s": null, "final_gt_hdist_m": 13.691342197008993, "final_h_true_m": 4.108288960936646, "final_target_x_m": 14.28099999999752, "final_drone_x_m": 27.36643136943745, "final_carrier_x_m": 9.280993039721956, "final_yaw_deg": -17.614219665527344, "touch_z": 0.4255510034878929, "ride_good_time": 0.0, "ride_max_hdist": null, "ride_mean_hdist": null, "raw_frames_saved": 311}

@@ -146,7 +146,7 @@ def main():
     <gravity>0 0 -9.8</gravity>
     <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
     <atmosphere type="adiabatic"/>
-    <scene><grid>false</grid><ambient>0.46 0.46 0.46 1</ambient><background>0.63 0.72 0.84 1</background><shadows>true</shadows></scene>
+    <scene><grid>false</grid><ambient>0.52 0.52 0.52 1</ambient><background>0.63 0.72 0.84 1</background><shadows>false</shadows></scene>
     <model name="ground_plane"><static>true</static><link name="link">
       <collision name="collision"><geometry><plane><normal>0 0 1</normal><size>1 1</size></plane></geometry><surface><friction><ode/></friction><bounce/><contact/></surface></collision>
       <visual name="visual"><geometry><plane><normal>0 0 1</normal><size>500 500</size></plane></geometry>
@@ -157,7 +157,7 @@ def main():
     <!-- A few static roadside reference blocks (none red, none H-patterned) -->
     <model name="roadside_blue_crate"><static>true</static><pose>-8 4.8 0.4 0 0 0.2</pose><link name="l"><visual name="v"><geometry><box><size>1.0 0.8 0.8</size></box></geometry>{mat((0.04,0.12,0.38),(0.08,0.22,0.62),(0.01,0.02,0.06))}</visual></link></model>
     <model name="roadside_green_block"><static>true</static><pose>10 -4.8 0.35 0 0 0.2</pose><link name="l"><visual name="v"><geometry><box><size>0.9 0.9 0.7</size></box></geometry>{mat((0.09,0.24,0.10),(0.16,0.42,0.18),(0.01,0.03,0.01))}</visual></link></model>
-    <light name="sunUTC" type="directional"><pose>0 0 500 0 0 0</pose><cast_shadows>true</cast_shadows><intensity>1.05</intensity>
+    <light name="sunUTC" type="directional"><pose>0 0 500 0 0 0</pose><cast_shadows>false</cast_shadows><intensity>1.05</intensity>
       <direction>0.001 0.625 -0.78</direction><diffuse>0.904 0.904 0.904 1</diffuse><specular>0.271 0.271 0.271 1</specular>
       <attenuation><range>2000</range><linear>0</linear><constant>1</constant><quadratic>0</quadratic></attenuation></light>
     <spherical_coordinates><surface_model>EARTH_WGS84</surface_model><world_frame_orientation>ENU</world_frame_orientation>

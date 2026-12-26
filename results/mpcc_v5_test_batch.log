@@ -1,0 +1,11 @@
+[12:13:15] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[12:13:22] mission: controller=mpcc run=mpcc_v5_test yolo_period=1
+[12:14:33] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/mpcc_v5_test.log)
+TARGET ACQUIRED at sim t=17.68 src=yolo conf=0.94 bbox=(60.3,40.4,46.5,47.8) h=4.12 err=(2.17,1.75)
+LOCK STABLE -> DESCENT at sim t=20.82 err_vis=(0.152,0.077) gt_hdist=0.195 h=4.11 I=(0.000,0.000) vff=(0.000,0.000)
+TERMINAL descent at sim t=30.32 h=2.051 err_gt=0.169 vff=(-0.003,0.251) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=39.63 h=0.033 gt_hdist=0.037 vff=(-0.003,0.251) target_x=14.945
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.029 max_hdist=0.036 mean_h=0.001 target_x=15.694
+UNPOWERED RIDE END at sim t=44.64 hdist=0.029 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=44.65
+[12:14:33] stopping simulation ...

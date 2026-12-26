@@ -37,7 +37,7 @@ class TargetVelocityEstimator:
     Updates are frozen below freeze_height to avoid low-altitude scale bias.
     """
 
-    def __init__(self, window_s=0.9, min_span_s=0.35, min_samples=4, alpha=0.25,
+    def __init__(self, window_s=8.0, min_span_s=0.35, min_samples=4, alpha=0.15,
                  max_speed=1.0, freeze_height=2.5):
         self.window_s = window_s
         self.min_span_s = min_span_s

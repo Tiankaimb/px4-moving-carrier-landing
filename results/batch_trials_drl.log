@@ -1,0 +1,332 @@
+=== BATCH start 2026-12-26 16:19:35 method=drl n=25 prefix=trials_drl ===
+[16:19:35] ===== trial trials_drl_01 =====
+[16:19:36] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:19:43] mission: controller=drl run=trials_drl_01 yolo_period=1
+[16:20:52] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_01.log)
+TARGET ACQUIRED at sim t=18.41 src=yolo conf=0.93 bbox=(57.4,41.3,50.3,49.7) h=4.11 err=(2.14,1.72)
+DRL LOCK STABLE -> DESCENT at sim t=22.99 err_vis=(-0.542,-0.342) gt_hdist=0.677 h=4.10 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.37 h=2.045 err_gt=0.024 vff=(-0.002,0.251) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.47 h=0.032 gt_hdist=0.144 vff=(-0.002,0.251) target_x=15.402
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.163 max_hdist=0.165 mean_h=0.001 target_x=16.156
+UNPOWERED RIDE END at sim t=46.52 hdist=0.165 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.52
+[16:20:52] stopping simulation ...
+RESULT trials_drl_01 outcome=success success=True final_hdist=0.1651 final_h=0.0002 touchdown=41.47
+[16:20:54] ===== trial trials_drl_02 =====
+[16:20:54] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:21:01] mission: controller=drl run=trials_drl_02 yolo_period=1
+[16:22:15] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_02.log)
+TARGET ACQUIRED at sim t=18.67 src=yolo conf=0.81 bbox=(56.7,50.4,47.7,50.3) h=4.11 err=(2.20,1.55)
+DRL LOCK STABLE -> DESCENT at sim t=23.28 err_vis=(0.106,-0.401) gt_hdist=0.417 h=4.09 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.52 h=2.055 err_gt=0.404 vff=(-0.005,0.255) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.76 h=0.032 gt_hdist=0.054 vff=(-0.005,0.255) target_x=15.475
+POWERED RIDE OK for 3.02s on moving target: mean_hdist=0.055 max_hdist=0.059 mean_h=0.001 target_x=16.228
+UNPOWERED RIDE END at sim t=46.81 hdist=0.055 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.82
+[16:22:15] stopping simulation ...
+RESULT trials_drl_02 outcome=success success=True final_hdist=0.0545 final_h=0.0002 touchdown=41.76
+[16:22:16] ===== trial trials_drl_03 =====
+[16:22:17] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:22:24] mission: controller=drl run=trials_drl_03 yolo_period=1
+[16:23:35] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_03.log)
+TARGET ACQUIRED at sim t=18.37 src=yolo conf=0.96 bbox=(59.6,37.7,49.1,48.6) h=4.11 err=(2.15,1.75)
+DRL LOCK STABLE -> DESCENT at sim t=22.90 err_vis=(0.069,-0.522) gt_hdist=0.555 h=4.10 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.36 h=2.035 err_gt=0.230 vff=(-0.010,0.253) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.41 h=0.034 gt_hdist=0.105 vff=(-0.010,0.253) target_x=15.387
+POWERED RIDE OK for 3.02s on moving target: mean_hdist=0.123 max_hdist=0.125 mean_h=0.001 target_x=16.142
+UNPOWERED RIDE END at sim t=46.48 hdist=0.125 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.48
+[16:23:35] stopping simulation ...
+RESULT trials_drl_03 outcome=success success=True final_hdist=0.1246 final_h=0.0002 touchdown=41.41
+[16:23:37] ===== trial trials_drl_04 =====
+[16:23:37] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:23:44] mission: controller=drl run=trials_drl_04 yolo_period=1
+[16:25:01] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_04.log)
+TARGET ACQUIRED at sim t=18.28 src=yolo conf=0.97 bbox=(59.5,43.0,49.1,49.5) h=4.10 err=(2.15,1.64)
+DRL LOCK STABLE -> DESCENT at sim t=22.86 err_vis=(0.148,-0.513) gt_hdist=0.503 h=4.09 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.22 h=2.047 err_gt=0.358 vff=(-0.004,0.251) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.45 h=0.032 gt_hdist=0.046 vff=(-0.004,0.251) target_x=15.398
+POWERED RIDE OK for 3.02s on moving target: mean_hdist=0.041 max_hdist=0.047 mean_h=0.001 target_x=16.150
+UNPOWERED RIDE END at sim t=46.50 hdist=0.041 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.50
+[16:25:01] stopping simulation ...
+RESULT trials_drl_04 outcome=success success=True final_hdist=0.0409 final_h=0.0001 touchdown=41.45
+[16:25:03] ===== trial trials_drl_05 =====
+[16:25:03] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:25:10] mission: controller=drl run=trials_drl_05 yolo_period=1
+[16:26:24] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_05.log)
+TARGET ACQUIRED at sim t=18.40 src=yolo conf=0.93 bbox=(63.1,43.0,42.8,49.2) h=4.10 err=(2.11,1.68)
+DRL LOCK STABLE -> DESCENT at sim t=22.91 err_vis=(0.110,-0.481) gt_hdist=0.499 h=4.09 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.26 h=2.051 err_gt=0.084 vff=(-0.009,0.247) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.46 h=0.028 gt_hdist=0.044 vff=(-0.009,0.247) target_x=15.402
+POWERED RIDE OK for 3.02s on moving target: mean_hdist=0.057 max_hdist=0.058 mean_h=0.001 target_x=16.156
+UNPOWERED RIDE END at sim t=46.51 hdist=0.058 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.52
+[16:26:24] stopping simulation ...
+RESULT trials_drl_05 outcome=success success=True final_hdist=0.0584 final_h=0.0002 touchdown=41.46
+[16:26:25] ===== trial trials_drl_06 =====
+[16:26:26] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:26:33] mission: controller=drl run=trials_drl_06 yolo_period=1
+[16:27:47] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_06.log)
+TARGET ACQUIRED at sim t=18.15 src=yolo conf=0.97 bbox=(57.4,38.5,49.9,48.2) h=4.11 err=(2.19,1.72)
+DRL LOCK STABLE -> DESCENT at sim t=22.72 err_vis=(0.082,-0.508) gt_hdist=0.537 h=4.10 vff=(0.000,0.000)
+TERMINAL descent at sim t=31.98 h=2.046 err_gt=0.352 vff=(-0.003,0.251) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.24 h=0.031 gt_hdist=0.025 vff=(-0.003,0.251) target_x=15.345
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.022 max_hdist=0.026 mean_h=0.001 target_x=16.093
+UNPOWERED RIDE END at sim t=46.28 hdist=0.022 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.28
+[16:27:47] stopping simulation ...
+RESULT trials_drl_06 outcome=success success=True final_hdist=0.0222 final_h=0.0002 touchdown=41.24
+[16:27:49] ===== trial trials_drl_07 =====
+[16:27:49] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:27:56] mission: controller=drl run=trials_drl_07 yolo_period=1
+[16:29:11] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_07.log)
+TARGET ACQUIRED at sim t=18.43 src=yolo conf=0.93 bbox=(55.4,41.7,50.0,49.6) h=4.10 err=(2.23,1.67)
+DRL LOCK STABLE -> DESCENT at sim t=23.03 err_vis=(0.065,-0.409) gt_hdist=0.476 h=4.09 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.29 h=2.043 err_gt=0.387 vff=(-0.005,0.257) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.44 h=0.035 gt_hdist=0.039 vff=(-0.005,0.257) target_x=15.396
+POWERED RIDE OK for 3.02s on moving target: mean_hdist=0.042 max_hdist=0.043 mean_h=0.001 target_x=16.152
+UNPOWERED RIDE END at sim t=46.49 hdist=0.043 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.49
+[16:29:11] stopping simulation ...
+RESULT trials_drl_07 outcome=success success=True final_hdist=0.0426 final_h=0.0002 touchdown=41.44
+[16:29:13] ===== trial trials_drl_08 =====
+[16:29:13] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:29:20] mission: controller=drl run=trials_drl_08 yolo_period=1
+[16:29:43] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_08.log)
+[16:29:43] stopping simulation ...
+[16:29:44] PREFLIGHT/NO_SUMMARY retry trials_drl_08 attempt=1 (archived in results/diagnostics)
+[16:29:46] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:29:53] mission: controller=drl run=trials_drl_08 yolo_period=1
+[16:31:04] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_08.log)
+TARGET ACQUIRED at sim t=18.47 src=yolo conf=0.91 bbox=(56.5,40.8,50.8,48.4) h=4.10 err=(2.12,1.81)
+DRL LOCK STABLE -> DESCENT at sim t=23.08 err_vis=(0.095,-0.457) gt_hdist=0.479 h=4.09 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.41 h=2.042 err_gt=0.146 vff=(-0.006,0.248) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.54 h=0.032 gt_hdist=0.041 vff=(-0.006,0.248) target_x=15.420
+POWERED RIDE OK for 3.02s on moving target: mean_hdist=0.039 max_hdist=0.043 mean_h=0.001 target_x=16.174
+UNPOWERED RIDE END at sim t=46.60 hdist=0.039 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.61
+[16:31:04] stopping simulation ...
+RESULT trials_drl_08 outcome=success success=True final_hdist=0.0390 final_h=0.0002 touchdown=41.54
+[16:31:06] ===== trial trials_drl_09 =====
+[16:31:06] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:31:13] mission: controller=drl run=trials_drl_09 yolo_period=1
+[16:32:25] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_09.log)
+TARGET ACQUIRED at sim t=18.49 src=yolo conf=0.91 bbox=(55.5,40.7,50.4,48.7) h=4.10 err=(2.21,1.70)
+DRL LOCK STABLE -> DESCENT at sim t=21.87 err_vis=(-0.011,-0.208) gt_hdist=0.256 h=4.13 vff=(0.000,0.000)
+TERMINAL descent at sim t=31.28 h=2.052 err_gt=0.164 vff=(-0.014,0.247) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=40.54 h=0.031 gt_hdist=0.106 vff=(-0.014,0.247) target_x=15.172
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.113 max_hdist=0.113 mean_h=0.001 target_x=15.924
+UNPOWERED RIDE END at sim t=45.57 hdist=0.113 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=45.58
+[16:32:25] stopping simulation ...
+RESULT trials_drl_09 outcome=success success=True final_hdist=0.1133 final_h=0.0002 touchdown=40.54
+[16:32:27] ===== trial trials_drl_10 =====
+[16:32:27] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:32:34] mission: controller=drl run=trials_drl_10 yolo_period=1
+[16:33:45] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_10.log)
+TARGET ACQUIRED at sim t=18.41 src=yolo conf=0.89 bbox=(63.7,41.5,44.3,46.6) h=4.10 err=(2.08,1.77)
+DRL LOCK STABLE -> DESCENT at sim t=23.03 err_vis=(0.052,-0.487) gt_hdist=0.530 h=4.09 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.41 h=2.047 err_gt=0.161 vff=(-0.005,0.251) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.67 h=0.033 gt_hdist=0.037 vff=(-0.005,0.251) target_x=15.455
+POWERED RIDE OK for 3.02s on moving target: mean_hdist=0.041 max_hdist=0.042 mean_h=0.001 target_x=16.209
+UNPOWERED RIDE END at sim t=46.71 hdist=0.042 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.71
+[16:33:45] stopping simulation ...
+RESULT trials_drl_10 outcome=success success=True final_hdist=0.0415 final_h=0.0002 touchdown=41.67
+[16:33:47] ===== trial trials_drl_11 =====
+[16:33:47] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:33:54] mission: controller=drl run=trials_drl_11 yolo_period=1
+[16:35:20] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_11.log)
+TARGET ACQUIRED at sim t=18.26 src=yolo conf=0.81 bbox=(67.8,37.2,41.2,46.5) h=4.11 err=(2.01,1.86)
+DRL LOCK STABLE -> DESCENT at sim t=22.87 err_vis=(0.101,-0.541) gt_hdist=0.559 h=4.10 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.35 h=2.035 err_gt=0.101 vff=(-0.014,0.245) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.17 h=0.034 gt_hdist=0.081 vff=(-0.014,0.245) target_x=15.330
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.087 max_hdist=0.087 mean_h=0.001 target_x=16.081
+UNPOWERED RIDE END at sim t=46.21 hdist=0.087 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.24
+[16:35:20] stopping simulation ...
+RESULT trials_drl_11 outcome=success success=True final_hdist=0.0871 final_h=0.0002 touchdown=41.17
+[16:35:21] ===== trial trials_drl_12 =====
+[16:35:22] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:35:29] mission: controller=drl run=trials_drl_12 yolo_period=1
+[16:36:48] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_12.log)
+TARGET ACQUIRED at sim t=18.35 src=yolo conf=0.93 bbox=(55.3,41.6,51.1,50.6) h=4.10 err=(2.17,1.71)
+DRL LOCK STABLE -> DESCENT at sim t=22.94 err_vis=(0.147,-0.457) gt_hdist=0.493 h=4.10 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.33 h=2.030 err_gt=0.141 vff=(-0.003,0.252) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.35 h=0.029 gt_hdist=0.060 vff=(-0.003,0.252) target_x=15.374
+POWERED RIDE OK for 3.02s on moving target: mean_hdist=0.070 max_hdist=0.071 mean_h=0.001 target_x=16.126
+UNPOWERED RIDE END at sim t=46.41 hdist=0.071 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.41
+[16:36:48] stopping simulation ...
+RESULT trials_drl_12 outcome=success success=True final_hdist=0.0714 final_h=0.0002 touchdown=41.35
+[16:36:50] ===== trial trials_drl_13 =====
+[16:36:50] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:36:57] mission: controller=drl run=trials_drl_13 yolo_period=1
+[16:38:07] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_13.log)
+TARGET ACQUIRED at sim t=18.29 src=yolo conf=0.94 bbox=(55.6,45.7,50.9,50.7) h=4.11 err=(2.21,1.63)
+DRL LOCK STABLE -> DESCENT at sim t=22.81 err_vis=(0.104,-0.386) gt_hdist=0.482 h=4.09 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.17 h=2.030 err_gt=0.092 vff=(-0.017,0.254) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.42 h=0.031 gt_hdist=0.144 vff=(-0.017,0.254) target_x=15.392
+POWERED RIDE OK for 3.01s on moving target: mean_hdist=0.163 max_hdist=0.167 mean_h=0.002 target_x=16.140
+UNPOWERED RIDE END at sim t=46.46 hdist=0.162 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.47
+[16:38:07] stopping simulation ...
+RESULT trials_drl_13 outcome=success success=True final_hdist=0.1620 final_h=0.0002 touchdown=41.42
+[16:38:09] ===== trial trials_drl_14 =====
+[16:38:10] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:38:17] mission: controller=drl run=trials_drl_14 yolo_period=1
+[16:39:27] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_14.log)
+TARGET ACQUIRED at sim t=18.21 src=yolo conf=0.86 bbox=(55.4,43.4,51.5,51.4) h=4.10 err=(2.15,1.75)
+DRL LOCK STABLE -> DESCENT at sim t=22.71 err_vis=(0.174,-0.456) gt_hdist=0.485 h=4.09 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.10 h=2.042 err_gt=0.236 vff=(-0.002,0.249) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.33 h=0.027 gt_hdist=0.038 vff=(-0.002,0.249) target_x=15.369
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.030 max_hdist=0.039 mean_h=0.001 target_x=16.118
+UNPOWERED RIDE END at sim t=46.36 hdist=0.029 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.36
+[16:39:27] stopping simulation ...
+RESULT trials_drl_14 outcome=success success=True final_hdist=0.0288 final_h=0.0002 touchdown=41.33
+[16:39:29] ===== trial trials_drl_15 =====
+[16:39:30] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:39:37] mission: controller=drl run=trials_drl_15 yolo_period=1
+[16:40:56] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_15.log)
+TARGET ACQUIRED at sim t=18.28 src=yolo conf=0.96 bbox=(54.4,44.7,51.0,50.5) h=4.10 err=(2.23,1.65)
+DRL LOCK STABLE -> DESCENT at sim t=22.78 err_vis=(0.085,-0.459) gt_hdist=0.460 h=4.09 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.08 h=2.041 err_gt=0.334 vff=(-0.006,0.249) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=40.89 h=0.034 gt_hdist=0.028 vff=(-0.006,0.249) target_x=15.257
+POWERED RIDE OK for 3.02s on moving target: mean_hdist=0.039 max_hdist=0.040 mean_h=0.001 target_x=16.012
+UNPOWERED RIDE END at sim t=45.99 hdist=0.040 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.01
+[16:40:56] stopping simulation ...
+RESULT trials_drl_15 outcome=success success=True final_hdist=0.0401 final_h=0.0002 touchdown=40.89
+[16:40:57] ===== trial trials_drl_16 =====
+[16:40:58] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:41:05] mission: controller=drl run=trials_drl_16 yolo_period=1
+[16:42:16] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_16.log)
+TARGET ACQUIRED at sim t=18.14 src=yolo conf=0.88 bbox=(58.1,40.2,49.4,48.9) h=4.11 err=(2.15,1.77)
+DRL LOCK STABLE -> DESCENT at sim t=22.64 err_vis=(0.106,-0.521) gt_hdist=0.523 h=4.09 vff=(0.000,0.000)
+TERMINAL descent at sim t=31.99 h=2.047 err_gt=0.149 vff=(-0.011,0.248) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=40.97 h=0.029 gt_hdist=0.076 vff=(-0.011,0.248) target_x=15.280
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.081 max_hdist=0.081 mean_h=0.001 target_x=16.027
+UNPOWERED RIDE END at sim t=46.00 hdist=0.081 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.00
+[16:42:16] stopping simulation ...
+RESULT trials_drl_16 outcome=success success=True final_hdist=0.0815 final_h=0.0002 touchdown=40.97
+[16:42:17] ===== trial trials_drl_17 =====
+[16:42:18] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:42:25] mission: controller=drl run=trials_drl_17 yolo_period=1
+[16:43:35] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_17.log)
+TARGET ACQUIRED at sim t=18.44 src=yolo conf=0.88 bbox=(61.5,41.9,46.2,48.8) h=4.10 err=(2.09,1.69)
+DRL LOCK STABLE -> DESCENT at sim t=23.03 err_vis=(0.136,-0.486) gt_hdist=0.508 h=4.10 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.26 h=2.051 err_gt=0.279 vff=(-0.004,0.252) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.50 h=0.034 gt_hdist=0.021 vff=(-0.004,0.252) target_x=15.411
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.021 max_hdist=0.022 mean_h=0.001 target_x=16.161
+UNPOWERED RIDE END at sim t=46.54 hdist=0.021 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.54
+[16:43:35] stopping simulation ...
+RESULT trials_drl_17 outcome=success success=True final_hdist=0.0213 final_h=0.0002 touchdown=41.50
+[16:43:37] ===== trial trials_drl_18 =====
+[16:43:38] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:43:45] mission: controller=drl run=trials_drl_18 yolo_period=1
+[16:44:57] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_18.log)
+TARGET ACQUIRED at sim t=18.10 src=yolo conf=0.93 bbox=(56.2,42.6,50.7,49.9) h=4.11 err=(2.17,1.76)
+DRL LOCK STABLE -> DESCENT at sim t=22.68 err_vis=(0.034,-0.429) gt_hdist=0.496 h=4.10 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.15 h=2.045 err_gt=0.134 vff=(-0.011,0.255) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.38 h=0.032 gt_hdist=0.067 vff=(-0.011,0.255) target_x=15.381
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.067 max_hdist=0.067 mean_h=0.001 target_x=16.134
+UNPOWERED RIDE END at sim t=46.43 hdist=0.067 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.43
+[16:44:57] stopping simulation ...
+RESULT trials_drl_18 outcome=success success=True final_hdist=0.0667 final_h=0.0002 touchdown=41.38
+[16:44:58] ===== trial trials_drl_19 =====
+[16:44:59] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:45:06] mission: controller=drl run=trials_drl_19 yolo_period=1
+[16:46:16] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_19.log)
+TARGET ACQUIRED at sim t=18.32 src=yolo conf=0.97 bbox=(58.2,42.7,49.4,49.5) h=4.11 err=(2.19,1.66)
+DRL LOCK STABLE -> DESCENT at sim t=22.86 err_vis=(0.054,-0.470) gt_hdist=0.492 h=4.09 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.16 h=2.052 err_gt=0.116 vff=(0.006,0.246) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.39 h=0.031 gt_hdist=0.059 vff=(0.006,0.246) target_x=15.386
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.062 max_hdist=0.063 mean_h=0.001 target_x=16.133
+UNPOWERED RIDE END at sim t=46.42 hdist=0.063 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.42
+[16:46:16] stopping simulation ...
+RESULT trials_drl_19 outcome=success success=True final_hdist=0.0626 final_h=0.0002 touchdown=41.39
+[16:46:17] ===== trial trials_drl_20 =====
+[16:46:18] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:46:25] mission: controller=drl run=trials_drl_20 yolo_period=1
+[16:47:41] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_20.log)
+TARGET ACQUIRED at sim t=18.23 src=yolo conf=0.94 bbox=(56.2,42.2,49.9,49.4) h=4.10 err=(2.20,1.70)
+DRL LOCK STABLE -> DESCENT at sim t=22.86 err_vis=(0.103,-0.476) gt_hdist=0.503 h=4.09 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.30 h=2.048 err_gt=0.245 vff=(0.001,0.242) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.49 h=0.032 gt_hdist=0.177 vff=(0.001,0.242) target_x=15.409
+POWERED RIDE OK for 3.02s on moving target: mean_hdist=0.212 max_hdist=0.220 mean_h=0.001 target_x=16.163
+UNPOWERED RIDE END at sim t=46.55 hdist=0.215 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.55
+[16:47:41] stopping simulation ...
+RESULT trials_drl_20 outcome=success success=True final_hdist=0.2153 final_h=0.0002 touchdown=41.49
+[16:47:42] ===== trial trials_drl_21 =====
+[16:47:43] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:47:50] mission: controller=drl run=trials_drl_21 yolo_period=1
+[16:48:59] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_21.log)
+TARGET ACQUIRED at sim t=18.14 src=yolo conf=0.94 bbox=(58.2,38.6,49.8,49.0) h=4.10 err=(2.15,1.78)
+DRL LOCK STABLE -> DESCENT at sim t=22.74 err_vis=(-0.459,-0.286) gt_hdist=0.574 h=4.11 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.10 h=2.034 err_gt=0.041 vff=(-0.009,0.255) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.00 h=0.033 gt_hdist=0.095 vff=(-0.009,0.255) target_x=15.288
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.098 max_hdist=0.098 mean_h=0.001 target_x=16.037
+UNPOWERED RIDE END at sim t=46.05 hdist=0.098 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.05
+[16:48:59] stopping simulation ...
+RESULT trials_drl_21 outcome=success success=True final_hdist=0.0979 final_h=0.0002 touchdown=41.00
+[16:49:00] ===== trial trials_drl_22 =====
+[16:49:01] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:49:08] mission: controller=drl run=trials_drl_22 yolo_period=1
+[16:50:18] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_22.log)
+TARGET ACQUIRED at sim t=18.30 src=yolo conf=0.89 bbox=(60.4,41.1,48.2,46.0) h=4.10 err=(2.10,1.74)
+DRL LOCK STABLE -> DESCENT at sim t=22.86 err_vis=(-0.419,-0.276) gt_hdist=0.551 h=4.11 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.26 h=2.058 err_gt=0.318 vff=(-0.003,0.254) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.33 h=0.031 gt_hdist=0.191 vff=(-0.003,0.254) target_x=15.367
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.205 max_hdist=0.206 mean_h=0.002 target_x=16.117
+UNPOWERED RIDE END at sim t=46.37 hdist=0.206 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.38
+[16:50:18] stopping simulation ...
+RESULT trials_drl_22 outcome=success success=True final_hdist=0.2064 final_h=0.0002 touchdown=41.33
+[16:50:19] ===== trial trials_drl_23 =====
+[16:50:20] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:50:27] mission: controller=drl run=trials_drl_23 yolo_period=1
+[16:51:38] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_23.log)
+TARGET ACQUIRED at sim t=18.48 src=yolo conf=0.85 bbox=(56.5,42.3,49.8,49.5) h=4.11 err=(2.19,1.66)
+DRL LOCK STABLE -> DESCENT at sim t=23.07 err_vis=(0.124,-0.444) gt_hdist=0.481 h=4.10 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.40 h=2.054 err_gt=0.152 vff=(-0.012,0.249) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.62 h=0.033 gt_hdist=0.044 vff=(-0.012,0.249) target_x=15.441
+POWERED RIDE OK for 3.02s on moving target: mean_hdist=0.040 max_hdist=0.045 mean_h=0.001 target_x=16.196
+UNPOWERED RIDE END at sim t=46.68 hdist=0.039 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.68
+[16:51:38] stopping simulation ...
+RESULT trials_drl_23 outcome=success success=True final_hdist=0.0390 final_h=0.0002 touchdown=41.62
+[16:51:39] ===== trial trials_drl_24 =====
+[16:51:40] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:51:47] mission: controller=drl run=trials_drl_24 yolo_period=1
+[16:52:57] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_24.log)
+TARGET ACQUIRED at sim t=18.24 src=yolo conf=0.95 bbox=(57.4,41.2,49.6,48.5) h=4.10 err=(2.20,1.65)
+DRL LOCK STABLE -> DESCENT at sim t=22.76 err_vis=(0.144,-0.475) gt_hdist=0.510 h=4.09 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.05 h=2.059 err_gt=0.318 vff=(-0.011,0.250) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.24 h=0.032 gt_hdist=0.105 vff=(-0.011,0.250) target_x=15.349
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.115 max_hdist=0.115 mean_h=0.001 target_x=16.098
+UNPOWERED RIDE END at sim t=46.28 hdist=0.115 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.29
+[16:52:57] stopping simulation ...
+RESULT trials_drl_24 outcome=success success=True final_hdist=0.1155 final_h=0.0002 touchdown=41.24
+[16:52:59] ===== trial trials_drl_25 =====
+[16:52:59] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:53:06] mission: controller=drl run=trials_drl_25 yolo_period=1
+[16:54:17] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/trials_drl_25.log)
+TARGET ACQUIRED at sim t=18.23 src=yolo conf=0.93 bbox=(56.7,43.1,50.1,49.2) h=4.10 err=(2.19,1.64)
+DRL LOCK STABLE -> DESCENT at sim t=22.75 err_vis=(0.125,-0.480) gt_hdist=0.505 h=4.09 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.14 h=2.055 err_gt=0.040 vff=(0.003,0.247) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=41.26 h=0.028 gt_hdist=0.035 vff=(0.003,0.247) target_x=15.353
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.043 max_hdist=0.043 mean_h=0.001 target_x=16.104
+UNPOWERED RIDE END at sim t=46.28 hdist=0.043 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.29
+[16:54:17] stopping simulation ...
+RESULT trials_drl_25 outcome=success success=True final_hdist=0.0435 final_h=0.0002 touchdown=41.26
+=== BATCH done 2026-12-26 16:54:18 prefix=trials_drl ===

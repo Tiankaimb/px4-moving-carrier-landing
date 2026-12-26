@@ -1,0 +1,14 @@
+[16:10:14] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:10:21] mission: controller=drl run=drl_v2_test yolo_period=1
+[16:11:32] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/drl_v2_test.log)
+Traceback (most recent call last):
+    raise RuntimeError("cannot join current thread")
+RuntimeError: cannot join current thread
+TARGET ACQUIRED at sim t=18.13 src=yolo conf=0.97 bbox=(58.8,37.5,49.2,48.9) h=4.10 err=(2.15,1.77)
+DRL LOCK STABLE -> DESCENT at sim t=22.63 err_vis=(0.031,-0.718) gt_hdist=0.719 h=4.11 vff=(0.000,0.000)
+TERMINAL descent at sim t=32.14 h=2.045 err_gt=0.517 vff=(0.002,0.235) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=40.98 h=0.034 gt_hdist=0.065 vff=(0.002,0.235) target_x=15.281
+POWERED RIDE OK for 3.02s on moving target: mean_hdist=0.082 max_hdist=0.083 mean_h=0.001 target_x=16.036
+UNPOWERED RIDE END at sim t=46.04 hdist=0.083 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.04
+[16:11:32] stopping simulation ...

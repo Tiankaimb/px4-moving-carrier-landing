@@ -1,0 +1,79 @@
+{
+  "obs_dim": 19,
+  "act_dim": 3,
+  "obs_names": [
+    "du_norm",
+    "dv_norm",
+    "w_norm",
+    "h_norm",
+    "e_n_vis",
+    "e_e_vis",
+    "edot_n",
+    "edot_e",
+    "vt_n_est",
+    "vt_e_est",
+    "h_true",
+    "h_err",
+    "vn",
+    "ve",
+    "vd",
+    "prev_vn",
+    "prev_ve",
+    "prev_vd",
+    "meas_age"
+  ],
+  "action_scale": [
+    1.0,
+    1.0,
+    0.5
+  ],
+  "algorithm": "demo-seeded SAC (Gaussian actor, twin critics, auto temperature) + BC warm start",
+  "demo_episodes": 120,
+  "demo_noise": 0.06,
+  "bc_epochs": 30,
+  "bc_final_mse": 1.4001650637082353e-05,
+  "online_steps": 24000,
+  "update_after": 800,
+  "best_step": 18000,
+  "eval_env": "randomised held-out seeds 7000..7099",
+  "eval_bc_only": {
+    "n": 100,
+    "success_lt_0_35": 1.0,
+    "success_lt_0_22": 1.0,
+    "final_err_mean": 0.02275482885722787,
+    "final_err_median": 0.021165229150182603,
+    "final_err_max": 0.06785926147685148,
+    "return_mean": -26.41530624920663,
+    "steps_mean": 309.91,
+    "timeouts": 0,
+    "outcomes": {
+      "reached_terminal": 100
+    }
+  },
+  "eval_sac_finetuned": {
+    "n": 100,
+    "success_lt_0_35": 1.0,
+    "success_lt_0_22": 1.0,
+    "final_err_mean": 0.023875068699821252,
+    "final_err_median": 0.021373447283463586,
+    "final_err_max": 0.060099606724182096,
+    "return_mean": -26.614857552559588,
+    "steps_mean": 310.12,
+    "timeouts": 0,
+    "outcomes": {
+      "reached_terminal": 100
+    }
+  },
+  "eval_teacher": {
+    "n": 100,
+    "success_lt_0_35": 1.0,
+    "success_lt_0_22": 1.0,
+    "final_err_mean": 0.022910643799255795,
+    "final_err_median": 0.020149446847343773,
+    "final_err_max": 0.06645694565193205,
+    "return_mean": -26.417261988787747
+  },
+  "wall_seconds": 316.3978638648987,
+  "seed": 20261226,
+  "note": "feature-based visual DRL (bbox geometry + visual offset/velocity estimate + telemetry); not raw-pixel end-to-end"
+}

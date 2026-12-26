@@ -234,6 +234,8 @@ def make_frame(r, raw_img, trail, last_src_text):
     yper = int(RUN_META.get("yolo_period", 3))
     if ctrl == "mpcc":
         sub = "PX4 SITL + Gazebo Harmonic  |  MPCC 滚动时域轮廓控制（N=20, OSQP）  |  YOLO11n 逐帧视觉测量"
+    elif ctrl == "drl":
+        sub = "PX4 SITL + Gazebo Harmonic  |  DRL-SAC 视觉到三维速度策略（actor-critic，演示引导+在线微调）  |  YOLO11n 逐帧测量"
     elif yper <= 1:
         sub = "PX4 SITL + Gazebo Harmonic  |  原方法：PI-D + 视觉速度前馈 + 终端共速下降  |  YOLO11n 逐帧测量"
     else:
@@ -408,6 +410,8 @@ def make_outro(summary, m):
     ctrl = RUN_META.get("controller", "original"); yper = int(RUN_META.get("yolo_period", 3))
     if ctrl == "mpcc":
         foot = "本视频为25轮重复测试中的代表性成功试飞（MPCC）。检测器：多车域适应YOLO11n；控制：MPCC轮廓/滞后预测（OSQP）；终端：红板质心粗-精视觉引导。"
+    elif ctrl == "drl":
+        foot = "本视频为25轮重复测试的代表成功试飞（DRL-SAC）。检测器：域适应YOLO11n（逐帧）；控制：视觉几何→SAC演员→三维速度；终端：共享红板粗-精视觉引导。"
     elif yper <= 1:
         foot = "本视频为25轮重复测试中的代表性成功试飞（原方法）。检测器：多车域适应YOLO11n（逐帧）；控制：PI-D+视觉速度前馈+终端红板质心精定位。"
     else:

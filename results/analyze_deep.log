@@ -1,0 +1,22 @@
+=== stats summary (selected) ===
+Final landing offset (m)                         original mean 0.0672 std 0.0388 med 0.0620 p95 0.1285 CI[0.0527,0.0825]
+Final landing offset (m)                         mpcc     mean 0.0918 std 0.0853 med 0.0624 p95 0.2546 CI[0.0611,0.1270]
+Final landing offset (m)                         drl      mean 0.0816 std 0.0558 med 0.0626 p95 0.1981 CI[0.0615,0.1044]
+Descent horizontal RMSE (4.1→2.0 m) (m)          original mean 0.1355 std 0.0382 med 0.1369 p95 0.1921 CI[0.1208,0.1502]
+Descent horizontal RMSE (4.1→2.0 m) (m)          mpcc     mean 0.2722 std 0.0376 med 0.2824 p95 0.3162 CI[0.2572,0.2861]
+Descent horizontal RMSE (4.1→2.0 m) (m)          drl      mean 0.3825 std 0.0401 med 0.3781 p95 0.4499 CI[0.3670,0.3982]
+Terminal max horizontal error (m)                original mean 0.0792 std 0.0302 med 0.0744 p95 0.1294 CI[0.0681,0.0911]
+Terminal max horizontal error (m)                mpcc     mean 0.2857 std 0.1198 med 0.2768 p95 0.5038 CI[0.2406,0.3324]
+Terminal max horizontal error (m)                drl      mean 0.2464 std 0.0962 med 0.2372 p95 0.3841 CI[0.2102,0.2832]
+
+=== pairwise (selected) ===
+Final landing offset (m)                     original vs mpcc   diff -0.0245 CI[-0.0625,+0.0097] MWp=0.8462 delta=-0.03
+Final landing offset (m)                     original vs drl    diff -0.0144 CI[-0.0416,+0.0107] MWp=0.6554 delta=-0.08
+Final landing offset (m)                     mpcc vs drl        diff +0.0101 CI[-0.0284,+0.0497] MWp=0.7710 delta=-0.05
+Descent horizontal RMSE (4.1→2.0 m) (m)      original vs mpcc   diff -0.1367 CI[-0.1574,-0.1153] MWp=0.0000 delta=-0.99
+Descent horizontal RMSE (4.1→2.0 m) (m)      original vs drl    diff -0.2471 CI[-0.2686,-0.2263] MWp=0.0000 delta=-1.00
+Descent horizontal RMSE (4.1→2.0 m) (m)      mpcc vs drl        diff -0.1103 CI[-0.1313,-0.0900] MWp=0.0000 delta=-0.99
+Terminal max horizontal error (m)            original vs mpcc   diff -0.2066 CI[-0.2548,-0.1597] MWp=0.0000 delta=-0.94
+Terminal max horizontal error (m)            original vs drl    diff -0.1672 CI[-0.2061,-0.1290] MWp=0.0000 delta=-0.96
+Terminal max horizontal error (m)            mpcc vs drl        diff +0.0393 CI[-0.0193,+0.0979] MWp=0.2604 delta=+0.19
+saved under /mnt/d/work/规划/AI practice/px4_vehicle_mission/results/analysis

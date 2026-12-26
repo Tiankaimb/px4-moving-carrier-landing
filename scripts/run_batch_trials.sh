@@ -21,8 +21,35 @@ for idx in $(seq "$START" $((START + NUM - 1))); do
     continue
   fi
   echo "[$(date +%T)] ===== trial $run =====" | tee -a "$BATCH_LOG"
-  bash "$PROJ/scripts/run_single_trial.sh" "$METHOD" "$run" "${YOLO_PERIOD:-1}" >> "$BATCH_LOG" 2>&1
-  rc=$?
+  attempt=1
+  while [ "$attempt" -le 3 ]; do
+    bash "$PROJ/scripts/run_single_trial.sh" "$METHOD" "$run" "${YOLO_PERIOD:-1}" >> "$BATCH_LOG" 2>&1
+    rc=$?
+    outcome=""
+    if [ -f "$PROJ/results/runs/$run/summary_raw.json" ]; then
+      outcome=$(python3 - "$PROJ/results/runs/$run/summary_raw.json" <<'EOF'
+import json,sys
+print(json.load(open(sys.argv[1])).get("outcome",""))
+EOF
+)
+    fi
+    # PX4/EKF occasionally boots with a wrong initial yaw (preflight anomaly, not a
+    # controller failure).  Keep the failed-attempt log in results/diagnostics and
+    # retry with a fresh SITL instance (max 3 attempts).
+    if [ -z "$outcome" ] || [ "$outcome" = "failed_preflight" ]; then
+      mkdir -p "$PROJ/results/diagnostics"
+      ts="$(date +%H%M%S)"
+      [ -f "$PROJ/results/${run}.log" ] && cp "$PROJ/results/${run}.log" "$PROJ/results/diagnostics/${run}_preflight_attempt${attempt}_${ts}.log"
+      [ -f "$PROJ/results/runs/$run/log.csv" ] && cp "$PROJ/results/runs/$run/log.csv" "$PROJ/results/diagnostics/${run}_preflight_attempt${attempt}_${ts}_log.csv"
+      [ -f "$PROJ/results/runs/$run/summary_raw.json" ] && cp "$PROJ/results/runs/$run/summary_raw.json" "$PROJ/results/diagnostics/${run}_preflight_attempt${attempt}_${ts}_summary.json"
+      rm -rf "$PROJ/results/runs/$run" "$PROJ/results/${run}.log"
+      echo "[$(date +%T)] PREFLIGHT/NO_SUMMARY retry $run attempt=$attempt (archived in results/diagnostics)" | tee -a "$BATCH_LOG"
+      attempt=$((attempt + 1))
+      sleep 1
+      continue
+    fi
+    break
+  done
   if [ -f "$PROJ/results/runs/$run/summary_raw.json" ]; then
     python3 - "$PROJ/results/runs/$run/summary_raw.json" <<'EOF' | tee -a "$BATCH_LOG"
 import json,sys

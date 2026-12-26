@@ -1,0 +1,15 @@
+DEFENSE_KNOWLEDGE.md placeholders left: []
+DEFENSE_HANDBOOK.md placeholders left: []
+DRL_PRACTICE.md placeholders left: []
+README.md placeholders left: []
+tokens: 83
+O_FINAL_SHORT = 0.067 ± 0.039 m（中位 0.062，0.010–0.162）
+M_FINAL_SHORT = 0.092 ± 0.085 m（中位 0.062，0.004–0.305）
+D_FINAL_SHORT = 0.082 ± 0.056 m（中位 0.063，0.021–0.215）
+D_HEADLINE = 25/25 成功，最终落点均值 8.16 cm、中位 6.26 cm、范围 2.13–21.53 cm
+D_INFER_SHORT = 1.10
+O_JITTER = 0.0488 ± 0.0062 m/s
+D_JITTER = 0.0765 ± 0.0116 m/s
+P_OD_FINAL = 0.6554
+P_OM_DESC = 0.0000
+P_MD_DESC = 0.0000

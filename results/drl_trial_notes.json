@@ -1,0 +1,8 @@
+{
+  "retry_note": "`trials_original_04`（首跑初始 yaw≈79.8°、roll≈−3.2°）与 `trials_mpcc_09`（首跑 yaw≈−17.5°/漂移）因 PX4 上电初期 EKF 姿态未收敛，首跑带错误航向起飞后翻滚、搜索失败；首跑日志归档 `results/diagnostics/`，加入预检姿态稳定守卫后用最终代码重跑成功，成功结果计入 25 轮。DRL 批次 `trials_drl_08` 首跑姿态未稳定（yaw≈55.8°），预检守卫在解锁前直接中止并写 `failed_preflight`，`run_batch_trials.sh` 自动归档至 `results/diagnostics/trials_drl_08_preflight_attempt1_162944*` 后用全新实例重试成功；DRL 其余 24 轮首跑通过预检并成功。",
+  "original_retry": "trials_original_04: first attempt failed_search due to preflight EKF yaw~79.8 deg; rerun success final 0.0500 m",
+  "mpcc_retry": "trials_mpcc_09: first attempt failed_search due to preflight EKF yaw~-17.5 deg; rerun success final 0.257 m",
+  "drl_retry": "trials_drl_08: first attempt aborted before arming (failed_preflight, yaw~55.8 deg); auto-retry success final 0.0390 m",
+  "drl_preflight_attempts": 1,
+  "notes": "pilot runs drl_v1_test/drl_v2_test/drl_v3_test are development pilots and are NOT part of the 25 trials."
+}

@@ -1,0 +1,6 @@
+Gazebo ready; initial vehicles: {'x500_mono_cam_down_0': (0.0, 0.0, 0.426), 'carrier_a': (-0.0, -0.0, -0.0), 'target_b': (5.0, 2.2, 0.0), 'car_c': (2.0, -2.2, 0.0), 'car_d': (-3.0, 2.2, 0.0), 'car_e': (-5.0, -2.2, 0.0)}
+YOLO+KCF loaded
+DRL controller initialized: model=drl_sac_actor.pt obs_dim=19 act_dim=3 action_scale=[1.0, 1.0, 0.5] stage=sac_finetuned
+MAVSDK connected; armable= True
+preflight attitude stabilised ok=False att=(0.06,2.31,55.81)
+PREFLIGHT_FAILED: attitude not stabilised; abort before arming

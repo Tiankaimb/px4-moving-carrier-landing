@@ -1,0 +1,49 @@
+[1/4] collecting teacher demonstrations ...
+demos: 37084 steps; teacher mean final err 0.027, sim success 1.000, mean return -27.1, wall 4.7s
+[2/4] behaviour-cloning warm start ...
+  BC epoch 01/30 mse=0.01467
+  BC epoch 02/30 mse=0.00044
+  BC epoch 03/30 mse=0.00022
+  BC epoch 04/30 mse=0.00014
+  BC epoch 05/30 mse=0.00010
+  BC epoch 06/30 mse=0.00008
+  BC epoch 07/30 mse=0.00006
+  BC epoch 08/30 mse=0.00006
+  BC epoch 09/30 mse=0.00004
+  BC epoch 10/30 mse=0.00005
+  BC epoch 11/30 mse=0.00004
+  BC epoch 12/30 mse=0.00004
+  BC epoch 13/30 mse=0.00003
+  BC epoch 14/30 mse=0.00003
+  BC epoch 15/30 mse=0.00004
+  BC epoch 16/30 mse=0.00003
+  BC epoch 17/30 mse=0.00003
+  BC epoch 18/30 mse=0.00003
+  BC epoch 19/30 mse=0.00002
+  BC epoch 20/30 mse=0.00002
+  BC epoch 21/30 mse=0.00002
+  BC epoch 22/30 mse=0.00002
+  BC epoch 23/30 mse=0.00003
+  BC epoch 24/30 mse=0.00002
+  BC epoch 25/30 mse=0.00002
+  BC epoch 26/30 mse=0.00002
+  BC epoch 27/30 mse=0.00002
+  BC epoch 28/30 mse=0.00003
+  BC epoch 29/30 mse=0.00002
+  BC epoch 30/30 mse=0.00001
+BC eval: {"n": 60, "success_lt_0_35": 1.0, "success_lt_0_22": 1.0, "final_err_mean": 0.02394297775825497, "final_err_median": 0.022235530828495748, "final_err_max": 0.06497864690547095, "return_mean": -26.733493790240413, "steps_mean": 310.0, "timeouts": 0, "outcomes": {"reached_terminal": 60}}
+[3/4] SAC online fine-tuning ...
+  step  2000/24000 eval_succ=1.00 strict=1.00 err=0.032 ret=-32.5 outcomes={'reached_terminal': 40} online_succ=1.00 alpha=0.019 wall=16s
+  step  4000/24000 eval_succ=1.00 strict=1.00 err=0.024 ret=-30.3 outcomes={'reached_terminal': 40} online_succ=1.00 alpha=0.011 wall=41s
+  step  6000/24000 eval_succ=1.00 strict=1.00 err=0.033 ret=-30.6 outcomes={'reached_terminal': 40} online_succ=1.00 alpha=0.008 wall=66s
+  step  8000/24000 eval_succ=1.00 strict=1.00 err=0.029 ret=-29.2 outcomes={'reached_terminal': 40} online_succ=1.00 alpha=0.009 wall=89s
+  step 10000/24000 eval_succ=1.00 strict=1.00 err=0.027 ret=-29.4 outcomes={'reached_terminal': 40} online_succ=1.00 alpha=0.013 wall=112s
+  step 12000/24000 eval_succ=1.00 strict=1.00 err=0.034 ret=-29.4 outcomes={'reached_terminal': 40} online_succ=1.00 alpha=0.016 wall=137s
+  step 14000/24000 eval_succ=1.00 strict=1.00 err=0.027 ret=-27.2 outcomes={'reached_terminal': 40} online_succ=1.00 alpha=0.016 wall=161s
+  step 16000/24000 eval_succ=1.00 strict=1.00 err=0.028 ret=-27.6 outcomes={'reached_terminal': 40} online_succ=1.00 alpha=0.015 wall=183s
+  step 18000/24000 eval_succ=1.00 strict=1.00 err=0.027 ret=-26.9 outcomes={'reached_terminal': 40} online_succ=1.00 alpha=0.015 wall=208s
+  step 20000/24000 eval_succ=1.00 strict=1.00 err=0.030 ret=-27.8 outcomes={'reached_terminal': 40} online_succ=1.00 alpha=0.013 wall=233s
+  step 22000/24000 eval_succ=1.00 strict=1.00 err=0.027 ret=-27.9 outcomes={'reached_terminal': 40} online_succ=1.00 alpha=0.013 wall=256s
+  step 24000/24000 eval_succ=1.00 strict=1.00 err=0.026 ret=-28.5 outcomes={'reached_terminal': 40} online_succ=1.00 alpha=0.013 wall=280s
+[4/4] DONE {"bc": {"n": 100, "success_lt_0_35": 1.0, "success_lt_0_22": 1.0, "final_err_mean": 0.02275482885722787, "final_err_median": 0.021165229150182603, "final_err_max": 0.06785926147685148, "return_mean": -26.41530624920663, "steps_mean": 309.91, "timeouts": 0, "outcomes": {"reached_terminal": 100}}, "sac": {"n": 100, "success_lt_0_35": 1.0, "success_lt_0_22": 1.0, "final_err_mean": 0.023875068699821252, "final_err_median": 0.021373447283463586, "final_err_max": 0.060099606724182096, "return_mean": -26.614857552559588, "steps_mean": 310.12, "timeouts": 0, "outcomes": {"reached_terminal": 100}}, "teacher": {"n": 100, "success_lt_0_35": 1.0, "success_lt_0_22": 1.0, "final_err_mean": 0.022910643799255795, "final_err_median": 0.020149446847343773, "final_err_max": 0.06645694565193205, "return_mean": -26.417261988787747}, "best_step": 18000, "wall_s": 316.9}
+SAC_TRAIN_EXIT=0

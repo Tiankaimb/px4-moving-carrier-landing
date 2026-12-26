@@ -11,7 +11,7 @@ from analyze_mission import analyze  # noqa: E402
 RUNS = PROJ / "results" / "runs"
 mpath = PROJ / "results" / "mission_metrics.json"
 merged = json.loads(mpath.read_text()) if mpath.exists() else {}
-prefixes = tuple(sys.argv[1:]) if len(sys.argv) > 1 else ("trials_original_", "trials_mpcc_", "try4", "orig_", "mpcc5", "mpcc6")
+prefixes = tuple(sys.argv[1:]) if len(sys.argv) > 1 else ("trials_original_", "trials_mpcc_", "trials_drl_", "try4", "orig_", "mpcc5", "mpcc6")
 for d in sorted(RUNS.iterdir()):
     if not d.is_dir() or not (d / "log.csv").exists() or not (d / "summary_raw.json").exists():
         continue

@@ -1,0 +1,29 @@
+
+== original n_success=25/25 (100.0%) failures=[]
+  final_gt_hdist_m: mean 0.0672 std 0.0388 median 0.0620 min 0.0095 max 0.1616 p95 0.1285 n25
+  descent_gt_hdist_rmse_m: mean 0.1355 std 0.0382 median 0.1369 min 0.0707 max 0.2017 p95 0.1921 n25
+  steady_track_desc_rmse_m: mean 0.1149 std 0.0386 median 0.1053 min 0.0633 max 0.2448 p95 0.1846 n25
+  terminal_gt_hdist_max_m: mean 0.0792 std 0.0302 median 0.0744 min 0.0406 max 0.1404 p95 0.1294 n25
+  time_to_error_0p25_s: mean 6.2838 std 1.4977 median 6.8200 min 2.7280 max 8.1760 p95 8.1192 n25
+  tilt_max_deg: mean 9.9461 std 2.1828 median 10.6232 min 4.7560 max 14.3102 p95 12.2149 n25
+  ride_hdist_max_m: mean 0.0698 std 0.0376 median 0.0620 min 0.0157 max 0.1616 p95 0.1292 n25
+
+== mpcc n_success=25/25 (100.0%) failures=[]
+  final_gt_hdist_m: mean 0.0918 std 0.0853 median 0.0624 min 0.0040 max 0.3049 p95 0.2546 n25
+  descent_gt_hdist_rmse_m: mean 0.2722 std 0.0376 median 0.2824 min 0.1810 max 0.3229 p95 0.3162 n25
+  steady_track_desc_rmse_m: mean 0.2748 std 0.0353 median 0.2824 min 0.1819 max 0.3274 p95 0.3162 n25
+  terminal_gt_hdist_max_m: mean 0.2857 std 0.1198 median 0.2768 min 0.0522 max 0.5242 p95 0.5038 n25
+  time_to_error_0p25_s: mean 3.8536 std 1.3536 median 3.1880 min 2.7480 max 6.7400 p95 6.6744 n25
+  tilt_max_deg: mean 9.2482 std 0.6147 median 9.3167 min 7.5678 max 10.4622 p95 10.3049 n25
+  mpc_solve_mean_ms: mean 6.2132 std 0.6900 median 5.9899 min 5.6993 max 8.9788 p95 7.1181 n25
+  ride_hdist_max_m: mean 0.0946 std 0.0839 median 0.0654 min 0.0122 max 0.3049 p95 0.2584 n25
+
+== drl n_success=25/25 (100.0%) failures=[]
+  final_gt_hdist_m: mean 0.0816 std 0.0558 median 0.0626 min 0.0213 max 0.2153 p95 0.1981 n25
+  descent_gt_hdist_rmse_m: mean 0.3825 std 0.0401 median 0.3781 min 0.3102 max 0.4524 p95 0.4499 n25
+  steady_track_desc_rmse_m: mean 0.1666 std 0.0433 median 0.1682 min 0.0766 max 0.2493 p95 0.2273 n19
+  terminal_gt_hdist_max_m: mean 0.2464 std 0.0962 median 0.2372 min 0.0942 max 0.4038 p95 0.3841 n25
+  time_to_error_0p25_s: mean 10.4947 std 1.6812 median 10.3440 min 7.7760 max 13.1680 p95 12.5128 n19
+  tilt_max_deg: mean 7.3153 std 1.8227 median 8.3423 min 3.9851 max 8.9363 p95 8.9287 n25
+  mpc_solve_mean_ms: mean 1.1011 std 0.1220 median 1.0669 min 0.9197 max 1.5446 p95 1.2799 n25
+  ride_hdist_max_m: mean 0.0835 std 0.0554 median 0.0628 min 0.0216 max 0.2196 p95 0.1986 n25

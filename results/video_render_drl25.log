@@ -1,0 +1,6 @@
+frame 0 / 410 phase on_carrier
+frame 100 / 410 phase search
+frame 200 / 410 phase descent
+frame 300 / 410 phase terminal
+frame 400 / 410 phase landed_ride
+VIDEO_DONE /home/dsh/px4_vehicle_mission/media/drl_sac_demo.mp4 frames 468 fps 10 duration_s 46.8 size_MB 2.94

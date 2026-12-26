@@ -1,0 +1,11 @@
+[16:02:30] launching PX4 SITL (traffic_mission, LP_NUM_THREADS=8) ...
+[16:02:37] mission: controller=drl run=drl_v1_test yolo_period=1
+[16:03:51] mission exit code: 0 (log: /home/dsh/px4_vehicle_mission/results/drl_v1_test.log)
+TARGET ACQUIRED at sim t=19.97 src=yolo conf=0.96 bbox=(43.5,94.1,47.6,46.4) h=4.11 err=(2.79,0.06)
+DRL LOCK STABLE -> DESCENT at sim t=24.54 err_vis=(-0.289,-0.616) gt_hdist=0.773 h=4.10 vff=(0.000,0.000)
+TERMINAL descent at sim t=33.76 h=2.042 err_gt=0.768 vff=(-0.009,0.259) reg=True fine_min_h=0.80
+TOUCHDOWN detected at sim t=42.72 h=0.030 gt_hdist=0.021 vff=(-0.009,0.259) target_x=15.718
+POWERED RIDE OK for 3.00s on moving target: mean_hdist=0.018 max_hdist=0.022 mean_h=0.001 target_x=16.464
+UNPOWERED RIDE END at sim t=47.74 hdist=0.018 h=0.000 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=47.75
+[16:03:51] stopping simulation ...

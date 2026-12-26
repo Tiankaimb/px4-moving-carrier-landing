@@ -1,0 +1,14 @@
+ready True
+initial x500_mono_cam_down_0 (0.0, 0.0, 0.426)
+initial carrier_a (-0.0, -0.0, -0.001)
+initial target_b (5.0, 3.0, 0.0)
+initial car_c (2.0, -3.0, 0.0)
+initial car_d (-3.0, 3.0, 0.0)
+initial car_e (-5.0, -3.0, 0.0)
+tsim=0.80 drone=(0.195,-0.000,0.426) carrier=(0.199,0.000,-0.001) target=(5.199,3.000,0.000) rel_x=-0.004
+tsim=1.60 drone=(0.391,-0.000,0.426) carrier=(0.395,0.000,-0.001) target=(5.395,3.000,0.000) rel_x=-0.004
+tsim=2.40 drone=(0.596,-0.000,0.426) carrier=(0.600,0.000,-0.001) target=(5.600,3.000,0.000) rel_x=-0.004
+tsim=3.21 drone=(0.796,-0.000,0.426) carrier=(0.800,0.000,-0.001) target=(5.800,3.000,0.000) rel_x=-0.004
+tsim=4.01 drone=(0.996,-0.000,0.426) carrier=(1.000,0.000,-0.001) target=(6.000,3.000,0.000) rel_x=-0.004
+tsim=4.81 drone=(1.196,-0.000,0.426) carrier=(1.200,0.000,-0.001) target=(6.200,3.000,0.000) rel_x=-0.004
+done

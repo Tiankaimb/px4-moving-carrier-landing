@@ -1,0 +1,17 @@
+armable True
+airborne h=4.56 offboard=True
+neg 20
+neg 40
+neg 60
+neg 80
+neg 100
+negatives collected 100 attempts 100
+pos 20
+pos 40
+pos 60
+pos 80
+pos 100
+pos 120
+positives collected 120 attempts 120
+COLLECTION_DONE {'pos': 120, 'neg': 100}
+COLLECT_EXIT=0

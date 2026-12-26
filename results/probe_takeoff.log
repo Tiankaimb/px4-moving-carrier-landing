@@ -1,0 +1,24 @@
+connected
+armable True pv0 [-0.032, 1.234, 0.053, -0.001, -0.007, 0.009] att0 [-0.0, 0.02, 93.79]
+pose x500_mono_cam_down_0 (1.248, -0.001, 0.423)
+pose carrier_a (1.25, 0.0, -0.004)
+pose target_b (6.25, 3.0, 0.0)
+pose car_c (3.25, -3.0, 0.0)
+pose car_d (-1.75, 3.0, 0.0)
+pose car_e (-3.75, -3.0, 0.0)
+armed
+before takeoff sim_t=1.21 drone=(1.545,-0.000,0.423) carrier=(1.552,0.000,-0.004) rel_x=-0.007
+takeoff commanded at sim 1.24
+t=1.24 pv_alt=-0.05 pv_vel=(+0.01,+0.01) gz_drone=(1.55,-0.00,0.42) carrier=(1.56,-0.00) target=(6.56,3.00)
+t=2.25 pv_alt=-0.03 pv_vel=(+0.02,-0.00) gz_drone=(1.80,-0.00,0.42) carrier=(1.81,-0.00) target=(6.81,3.00)
+t=3.26 pv_alt=-0.02 pv_vel=(+0.01,-0.00) gz_drone=(2.05,-0.00,0.42) carrier=(2.06,-0.00) target=(7.06,3.00)
+t=4.28 pv_alt=0.02 pv_vel=(+0.03,-0.03) gz_drone=(2.30,0.00,0.48) carrier=(2.32,-0.00) target=(7.32,3.00)
+t=5.29 pv_alt=0.00 pv_vel=(-0.01,-0.09) gz_drone=(1.77,0.01,0.43) carrier=(2.57,-0.00) target=(7.57,3.00)
+t=6.29 pv_alt=0.46 pv_vel=(-0.04,-0.82) gz_drone=(1.59,-0.14,0.88) carrier=(2.82,-0.00) target=(7.82,3.00)
+t=7.29 pv_alt=1.56 pv_vel=(+0.09,-1.17) gz_drone=(1.51,-0.07,1.89) carrier=(3.07,-0.00) target=(8.07,3.00)
+t=8.29 pv_alt=2.69 pv_vel=(+0.04,-1.03) gz_drone=(1.49,-0.00,2.99) carrier=(3.32,-0.00) target=(8.32,3.00)
+t=9.29 pv_alt=3.54 pv_vel=(-0.00,-0.75) gz_drone=(1.52,0.01,3.86) carrier=(3.57,-0.00) target=(8.57,3.00)
+t=10.29 pv_alt=3.93 pv_vel=(+0.00,-0.24) gz_drone=(1.54,0.02,4.29) carrier=(3.82,-0.00) target=(8.82,3.00)
+t=11.29 pv_alt=4.15 pv_vel=(-0.01,-0.19) gz_drone=(1.56,0.02,4.55) carrier=(4.07,-0.00) target=(9.07,3.00)
+reached alt 4.256596565246582 sim 11.983999999999995
+probe done

@@ -1,0 +1,20 @@
+Ultralytics 8.4.254 🚀 Python-3.10.12 torch-2.14.1+cpu CPU (12th Gen Intel Core i5-12450H)
+YOLO11n summary (fused): 101 layers, 2,597,051 parameters, 0 gradients
+WARNING ⚠️ [34m[1mval: [0mSlow image access detected (ping: 5.8±0.7 ms, read: 1.9±0.3 MB/s, size: 17.2 KB). Use local storage instead of remote/mounted storage for better performance. See https://docs.ultralytics.com/guides/model-training-tips
+[K[34m[1mval: [0mScanning /mnt/d/work/规划/AI practice/px4_vehicle_mission/data/traffic_yolo/dataset/labels/val.cache... 44 images, 20 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 44/44 7.7Mit/s 0.0s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 33% ━━━━──────── 1/3 1.8s/it 0.5s<3.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 66% ━━━━━━━━──── 2/3 1.0it/s 1.0s<1.0s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 3/3 2.1it/s 1.4s
+                   all         44         24      0.997          1          1      0.838
+Speed: 0.2ms preprocess, 14.2ms inference, 0.0ms loss, 0.3ms postprocess per image
+{
+ "val": {
+  "metrics/precision(B)": 0.9974630674175733,
+  "metrics/recall(B)": 1.0,
+  "metrics/mAP50(B)": 1.0,
+  "metrics/mAP50-95(B)": 0.8382831854614032,
+  "fitness": 0.8382831854614032
+ },
+ "try1_frames": 333,
+ "raw_frames_with_detection": 0,
+ "raw_detections": 0,
+ "gate_passed_detections": 0
+}

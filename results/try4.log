@@ -1,0 +1,18 @@
+Gazebo ready; initial vehicles: {'x500_mono_cam_down_0': (0.0, 0.0, 0.425), 'carrier_a': (-0.0, -0.0, -0.002), 'target_b': (5.0, 2.2, 0.0), 'car_c': (2.0, -2.2, 0.0), 'car_d': (-3.0, 2.2, 0.0), 'car_e': (-5.0, -2.2, 0.0)}
+YOLO+KCF loaded
+MAVSDK connected; armable= True
+initial pv=(-0.043, 0.018, 0.012, -0.009, 0.004, 0.0) att=(0.01, -0.01, 96.03) drone_gz=(0.0, 0.0, 0.425) yaw_hold=96.03
+ARMED on carrier roof
+TAKEOFF from moving carrier commanded at sim t=1.23, carrier_x=0.32, drone_rel_x=-0.002
+airborne h=3.78 at sim t=9.38 -> starting Offboard
+OFFBOARD search started ok=True at sim t=10.14
+TARGET ACQUIRED at sim t=17.35 src=yolo conf=0.95 bbox=(63.1,34.4,49.2,48.9) h=4.10 err=(2.02,1.93)
+LOCK STABLE -> DESCENT at sim t=22.44 err_vis=(-0.094,0.123) gt_hdist=0.175 h=4.10 I=(-0.171,0.161) vff=(0.000,0.000)
+TERMINAL blind descent at sim t=31.94 h=2.060 err_gt=0.119 vff=(0.010,0.271)
+TOUCHDOWN detected at sim t=41.30 h=0.031 gt_hdist=0.319 vff=(0.010,0.271) target_x=15.342
+POWERED RIDE OK for 3.01s on moving target: mean_hdist=0.316 max_hdist=0.320 mean_h=0.003 target_x=16.092
+MOTORS KILLED at sim t=44.34; observing unpowered ride on moving target
+UNPOWERED RIDE END at sim t=46.34 hdist=0.315 h=0.002 -> SUCCESS=True
+MISSION_END outcome=success abort=None sim_t=46.35
+SUMMARY {"run_name": "try4", "config": {"name": "default", "v_car": 0.25, "search_speed": 1.1, "hover_h": 4.1, "takeoff_action_alt": 4.95, "kp": 1.0, "ki": 0.36, "kd": 0.1, "vmax_track": 1.35, "i_limit": 0.45, "kz": 1.25, "vz_limit": 0.85, "descend_rate": 0.24, "terminal_h": 2.0, "terminal_vd": 0.22, "ride_vd": 0.035, "ride_seconds": 3.0, "landed_ride_seconds": 2.0, "carrier_ride_s": 1.2, "settle_seconds": 1.0, "max_track_wait": 16.0, "acquire_radius": 2.8, "yolo_period": 3, "conf": 0.25}, "outcome": "success", "abort_reason": null, "success": true, "offboard_started": true, "t_total_sim_s": 46.352, "t_lock_sim_s": 17.348, "t_touchdown_sim_s": 41.303999999999995, "t_kill_sim_s": 44.33599999999999, "final_gt_hdist_m": 0.31524967794408265, "final_h_true_m": 0.001660096400565747, "final_target_x_m": 16.60200027536448, "final_drone_x_m": 16.9163004331946, "final_carrier_x_m": 11.601994662303566, "final_yaw_deg": 96.45726013183594, "touch_z": 0.42521218652475945, "ride_good_time": 4.879999999999984, "ride_max_hdist": 0.3202676923095838, "ride_mean_hdist": 0.3154082279979457, "raw_frames_saved": 458}
+TRY4_EXIT=0

@@ -1,0 +1,7 @@
+frame 0 / 436 phase on_carrier
+frame 100 / 436 phase search
+frame 200 / 436 phase descent
+frame 300 / 436 phase terminal
+frame 400 / 436 phase ride
+VIDEO_DONE /home/dsh/px4_vehicle_mission/media/mpcc_moving_landing_demo.mp4 frames 494 fps 10 duration_s 49.4 size_MB 3.47
+MPCC_VIDEO_EXIT=0

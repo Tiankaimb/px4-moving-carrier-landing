@@ -1,0 +1,7 @@
+frame 0 / 457 phase on_carrier
+frame 100 / 457 phase search
+frame 200 / 457 phase track
+frame 300 / 457 phase descent
+frame 400 / 457 phase terminal
+VIDEO_DONE /home/dsh/px4_vehicle_mission/media/moving_takeoff_moving_landing_demo.mp4 frames 515 fps 10 duration_s 51.5 size_MB 3.56
+VIDEO_RENDER_EXIT=0

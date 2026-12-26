@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Large / regenerable artifacts
+results/runs/*/rawframes/
+results/video_qa/
+results/video_qa2/
+/runs/
+
+# Local temp
+*.tmp
+*.log.tmp

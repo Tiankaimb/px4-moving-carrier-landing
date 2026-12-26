@@ -1,0 +1,15 @@
+Gazebo ready; initial vehicles: {'x500_mono_cam_down_0': (0.0, 0.0, 0.426), 'carrier_a': (-0.0, -0.0, -0.001), 'target_b': (5.0, 2.2, 0.0), 'car_c': (2.0, -2.2, 0.0), 'car_d': (-3.0, 2.2, 0.0), 'car_e': (-5.0, -2.2, 0.0)}
+YOLO+KCF loaded
+MAVSDK connected; armable= True
+initial pv=(0.017, 0.007, -0.018, -0.002, -0.005, -0.005) att=(0.02, 0.0, 95.76) drone_gz=(0.0, 0.0, 0.426) yaw_hold=95.76
+ARMED on carrier roof
+TAKEOFF from moving carrier commanded at sim t=1.22, carrier_x=0.32, drone_rel_x=-0.002
+airborne h=3.76 at sim t=9.30 -> starting Offboard
+OFFBOARD search started ok=True at sim t=10.13
+TARGET ACQUIRED at sim t=10.95 src=yolo conf=0.68 bbox=(189.6,152.2,58.7,57.0) h=4.24 err=(-1.87,-1.92)
+LOCK STABLE -> DESCENT at sim t=14.24 err_vis=(0.143,0.112) gt_hdist=10.885 h=4.10 I=(-0.069,-0.061) vff=(-0.040,0.615)
+TERMINAL blind descent at sim t=28.63 h=0.905 err_gt=11.004 vff=(-0.151,0.099)
+TOUCHDOWN detected at sim t=34.00 h=0.029 gt_hdist=12.055 vff=(-0.151,0.099) target_x=13.521
+MISSION_END outcome=failed_ride abort=lost target roof during moving ride: hdist=12.059 h=0.025 sim_t=34.02
+SUMMARY {"run_name": "try1", "config": {"name": "default", "v_car": 0.25, "search_speed": 1.1, "hover_h": 4.1, "takeoff_action_alt": 4.95, "kp": 1.0, "ki": 0.36, "kd": 0.1, "vmax_track": 1.35, "i_limit": 0.45, "kz": 1.25, "vz_limit": 0.85, "descend_rate": 0.24, "terminal_h": 0.85, "terminal_vd": 0.17, "ride_vd": 0.035, "ride_seconds": 3.0, "landed_ride_seconds": 2.0, "carrier_ride_s": 1.2, "settle_seconds": 1.0, "max_track_wait": 16.0, "yolo_period": 3, "conf": 0.25}, "outcome": "failed_ride", "abort_reason": "lost target roof during moving ride: hdist=12.059 h=0.025", "success": false, "offboard_started": true, "t_total_sim_s": 34.024, "t_lock_sim_s": 10.948, "t_touchdown_sim_s": 33.996, "t_kill_sim_s": null, "final_gt_hdist_m": 12.05937810615037, "final_h_true_m": 0.02547781371408847, "final_target_x_m": 13.52599999999794, "final_drone_x_m": 2.7158948334236284, "final_carrier_x_m": 8.525994415013903, "final_yaw_deg": 95.77719116210938, "touch_z": 0.42641661120767405, "ride_good_time": 0.0, "ride_max_hdist": 12.05937810615037, "ride_mean_hdist": 12.05937810615037, "raw_frames_saved": 333}
+TRY1_EXIT=0

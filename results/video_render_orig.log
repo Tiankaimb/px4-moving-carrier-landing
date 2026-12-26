@@ -1,0 +1,7 @@
+frame 0 / 434 phase on_carrier
+frame 100 / 434 phase search
+frame 200 / 434 phase descent
+frame 300 / 434 phase terminal
+frame 400 / 434 phase ride
+VIDEO_DONE /home/dsh/px4_vehicle_mission/media/original_yolo_kcf_demo.mp4 frames 492 fps 10 duration_s 49.2 size_MB 3.4
+ORIG_VIDEO_EXIT=0

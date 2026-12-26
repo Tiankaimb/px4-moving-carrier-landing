@@ -1,0 +1,13 @@
+{
+  "val": {
+    "metrics/precision(B)": 0.9974630674175733,
+    "metrics/recall(B)": 1.0,
+    "metrics/mAP50(B)": 1.0,
+    "metrics/mAP50-95(B)": 0.8382831854614032,
+    "fitness": 0.8382831854614032
+  },
+  "try1_frames": 333,
+  "raw_frames_with_detection": 0,
+  "raw_detections": 0,
+  "gate_passed_detections": 0
+}
